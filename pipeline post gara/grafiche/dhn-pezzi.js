@@ -807,6 +807,11 @@
      L'ordine conta — prima il testo entra (cambia le larghezze), poi le
      figure si incastrano nei riquadri che ne risultano. */
   async function rifinisci(radice) {
+    mettiCategoria(radice && radice.id === "tela" ? radice : null);
+    await Promise.all([].map.call((radice || document).querySelectorAll(".dhn-cat img"), function (im) {
+      return im.complete ? null : new Promise(function (ok) { im.addEventListener("load", ok); im.addEventListener("error", ok); });
+    }));
+    await entraTitoloCategoria(radice);
     var testo = await testoCheEntra(radice);
     var figure = await incastraTutte(radice);
     return { testo: testo, figure: figure };
@@ -824,6 +829,105 @@
     f(); window.addEventListener("resize", f);
   }
 
+
+  /* ═══════════════ A-10 — LA CATEGORIA: ELITE / ROOKIE (11/10/2026) ═══════
+     Su TUTTE le grafiche c'e' il marchio della categoria: ELITE arancio con
+     la texture racing, ROOKIE viola acceso, le due righe dritte ai lati, come
+     i PNG di Cava (`categoria/categoria_ELITE.png`, `categoria_ROOKIE.png`).
+
+     DA DOVE LO SA (in ordine):
+       1. `&categoria=elite|rookie` nell'indirizzo: vince sempre (prova, o
+          Fede che lo passa a mano);
+       2. il `categoria_id` che le viste mandano GIA' su ogni riga
+          (v_grafica_sessione, v_grafica_classifica_piloti / _scuderie):
+          1 = ELITE, 2 = ROOKIE, come `dhn_telemetry/overlay/stagione_kit.js`.
+     `dhn-dati.js` NON si tocca: qui le sue tre letture si AVVOLGONO, si
+     guarda il campo sul risultato e lo si ripassa identico.
+     ⚠ Se la categoria non si sa, il marchio NON si mette e la pagina lo
+     dice con un avviso: meglio niente che ELITE su una gara Rookie.
+
+     DOVE VA:
+       - classifiche (`.titolone` con etichetta CLASSIFICA: 03, 04) accanto
+         al titolo, «PILOTI ═ELITE═»;
+       - tutte le altre: nella testata, a destra, al posto della scritta
+         «DHN CHAMPIONSHIP» (il marchio a sinistra la dice gia'). */
+  var CATEGORIE = { 1: "elite", 2: "rookie" };
+  var catVista = null;
+  function guardaCategoria(x) {
+    var r = Array.isArray(x) ? x[0] : (x && x.info) ? x.info : x;
+    if (catVista == null && r && r.categoria_id != null && r.categoria_id !== "") catVista = Number(r.categoria_id);
+    return x;
+  }
+  if (glob.DHN) ["sessione", "classificaPiloti", "classificaScuderie"].forEach(function (k) {
+    var f = glob.DHN[k];
+    if (typeof f !== "function") return;
+    glob.DHN[k] = function () { return f.apply(this, arguments).then(guardaCategoria); };
+  });
+  function categoria() {
+    var p = String((glob.DHN && glob.DHN.param("categoria", "")) || "").toLowerCase();
+    if (p === "elite" || p === "rookie") return p;
+    return CATEGORIE[catVista] || null;
+  }
+  /* Il marchio e' un SVG (`categoria/categoria_ELITE.svg` / `_ROOKIE.svg`):
+     le lettere e le righe sono RICALCATE in vettoriale dai PNG di Cava, i
+     colori e la texture sono filtri SVG. Nitido a ogni misura, uguale al PNG.
+     L'altezza la decide il `font-size` di `.dhn-cat` (vedi dhn-grafiche.css). */
+  function marcaCategoria(cat, dove) {
+    var T = cat === "rookie" ? "ROOKIE" : "ELITE";
+    return '<span class="dhn-cat ' + cat + ' ' + dove + '">' +
+      '<img src="categoria/categoria_' + T + '.svg" alt="' + T + '" onerror="DHN.avviso(\'manca categoria/categoria_' + T + '.svg\')"></span>';
+  }
+  var catAvvisata = false;
+  function mettiCategoria(tela) {
+    tela = tela || document.getElementById("tela");
+    if (!tela || tela.querySelector(".dhn-cat")) return null;
+    var cat = categoria();
+    if (!cat) {
+      if (!catAvvisata && glob.DHN) glob.DHN.avviso("CATEGORIA NON RICONOSCIUTA (categoria_id = " + catVista +
+        "): il marchio ELITE/ROOKIE non e' stato messo. Si puo' passare &categoria=elite|rookie.");
+      catAvvisata = true;
+      return null;
+    }
+    tela.classList.add("cat-" + cat);
+    var tt = tela.querySelector(".titolone");
+    var et = tt && tt.querySelector(".etichetta");
+    var pt = tt && tt.querySelector(".parola-titolo");
+    if (pt && et && /CLASSIFICA/i.test(et.textContent)) {
+      var rg = document.createElement("div");
+      rg.className = "riga-titolo";
+      pt.parentNode.insertBefore(rg, pt);
+      rg.appendChild(pt);
+      rg.insertAdjacentHTML("beforeend", marcaCategoria(cat, "al-titolo"));
+      tt.classList.add("box26");
+      return cat;
+    }
+    /* ⚠ si AGGIUNGE accanto a `.campionato` (che si nasconde col CSS), non
+       la si riscrive: in alcune pagine `.campionato` e' `#evento` e la
+       pagina ci riscrive dopo (la 02 rimetteva «DHN CHAMPIONSHIP»). */
+    var ts = tela.querySelector(".testata");
+    if (ts) { ts.classList.add("con-cat"); ts.insertAdjacentHTML("beforeend", marcaCategoria(cat, "in-testata")); }
+    return cat;
+  }
+  /* «PILOTI ═ELITE═» su una riga: se non ci sta (SCUDERIE + ROOKIE e' la
+     coppia piu' larga) si rimpicciolisce TUTTA la riga insieme, titolo e
+     marchio, cosi' le proporzioni restano quelle scelte. Misura in offset
+     (la tela puo' essere scalata da `adatta()`). */
+  async function entraTitoloCategoria(radice) {
+    var rg = (radice || document).querySelector(".riga-titolo");
+    if (!rg) return null;
+    await fontPronti(rg);
+    var imgs = [].slice.call(rg.querySelectorAll("img"));
+    await Promise.all(imgs.map(function (im) {
+      return im.complete ? null : new Promise(function (ok) { im.addEventListener("load", ok); im.addEventListener("error", ok); });
+    }));
+    rg.style.fontSize = "";
+    var spazio = rg.parentNode.clientWidth - parseFloat(getComputedStyle(rg.parentNode).paddingLeft) - parseFloat(getComputedStyle(rg.parentNode).paddingRight);
+    var largo = function () { var w = 0; [].forEach.call(rg.children, function (c) { if (getComputedStyle(c).position !== "absolute") w += c.offsetWidth; }); return w + (parseFloat(getComputedStyle(rg).columnGap) || 0) * ([].filter.call(rg.children, function (c) { return getComputedStyle(c).position !== "absolute"; }).length - 1); };
+    var base = parseFloat(getComputedStyle(rg).fontSize), k = 1, giri = 0;
+    while (largo() > spazio && giri < 40) { k -= 0.02; rg.style.fontSize = (base * k) + "px"; giri++; }
+    return { k: Math.round(k * 100) / 100, spazio: spazio, largo: largo() };
+  }
+
   /* La testata e il piede, uguali su tutte: si scrivono una volta. */
   /* ⚠ La riga di piede «N AL VIA · N OSPITI» e' stata TOLTA per verdetto di
      Fede («toglierei anche il numero di al via e ospiti, quella riga
@@ -837,6 +941,7 @@
     if (ev) ev.textContent = glob.DHN.occhiello(info);
     var nt = document.getElementById("nota");
     if (nt) nt.remove();
+    mettiCategoria();   /* A-10: ELITE / ROOKIE su tutte */
   }
 
 
@@ -942,6 +1047,8 @@
     testoCheEntra: testoCheEntra, rifinisci: rifinisci, incastraGruppo: incastraGruppo,
     fontPronti: fontPronti, sborda: sborda, mozzato: mozzato, ritagliatore: ritagliatore,
     segno: segno, iniziale: iniziale, immagineLogo: immagineLogo,
-    logoTappeto: logoTappeto
+    logoTappeto: logoTappeto,
+    categoria: categoria, marcaCategoria: marcaCategoria, mettiCategoria: mettiCategoria,
+    entraTitoloCategoria: entraTitoloCategoria
   };
 })(window);

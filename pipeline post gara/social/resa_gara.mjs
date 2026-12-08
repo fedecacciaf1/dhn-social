@@ -36,6 +36,13 @@
       nel risultato (controprova sulla 210). Il modo lo decide la sessione,
       non un parametro: la sveglia del database manda solo l'id.
 
+   8. (Q1-bis, 06/10/2026) WEEKEND SPRINT S2 (shootout → sprint → qualifica
+      → gara): se `--gara` e' una SPRINT SHOOTOUT (`sprint_qualifica`) si
+      rendono le stesse 05-08 con «POLE SPRINT» / «GRIGLIA SPRINT»; se e' una
+      SPRINT, solo 10 SPRINT. Sempre nella cartella della sessione, `modo` =
+      il tipo della sessione. Il modo GARA non cambia (prende la sprint del
+      round come prima; la shootout NON entra nella resa della gara).
+
    ⚠ NON pubblica niente e non tocca git: scrive in `--staging`. A mettere i
    file sul ramo `uscite` ci pensa `consegna.mjs` (Actions o il .bat).
 
@@ -51,7 +58,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
-import { componiDidascalie, componiDidascalieQualifica } from "./didascalie.mjs";
+import { componiDidascalie, componiDidascalieQualifica, componiDidascalieSprint } from "./didascalie.mjs";
 import { bandiera } from "./frasi.mjs";
 import { misuraImmagine } from "./misure.mjs";
 import { REGOLE, controllaImmagine, controllaDidascalia } from "./regole_meta.mjs";
@@ -94,6 +101,17 @@ async function sb(percorso) {
 
 /* chi va disegnato su quale sessione — come `galleria.html` (TEMPLATE.chiede) */
 const DI_QUALIFICA = ["05", "06", "07", "08"];
+
+/* la storia gia' disegnata dalla pagina (22, 23): stessi file e stessa voce di storia/componi.mjs */
+async function storiaNativa(png, dest, nome) {
+  mkdirSync(join(dest, "storie", "min"), { recursive: true });
+  const file = join(dest, "storie", nome);
+  await sharp(png).flatten({ background: "#000000" }).jpeg({ quality: 90, mozjpeg: true, chromaSubsampling: "4:4:4" }).toFile(file);
+  await sharp(file).resize({ width: 360 }).jpeg({ quality: 78, mozjpeg: true }).toFile(join(dest, "storie", "min", nome));
+  const m = misuraImmagine(file);
+  if (m.larghezza !== 1080 || m.altezza !== 1920) throw new Error(`storia disegnata ${m.larghezza}x${m.altezza}, attesa 1080x1920`);
+  return { file: `storie/${nome}`, miniatura: `storie/min/${nome}`, larghezza: m.larghezza, altezza: m.altezza, byte: m.byte };
+}
 const DI_SPRINT = ["10"];
 /* titolo per le grafiche che `didascalie.mjs` non copre: la didascalia minima
    e' titolo + GP + categoria, e il manifesto dice che va completata */
@@ -103,13 +121,17 @@ const TITOLI = {
   "10": "SPRINT", "11": "TESTA A TESTA", "12": "POSIZIONI GUADAGNATE", "13": "GIRO VELOCE",
   "14": "STRATEGIA", "15": "LEADER DEL CAMPIONATO", "16": "I PRIMI TRE", "17": "RIEPILOGO GP",
   "18": "PASSO GARA", "19": "TENUTA", "20": "COSTANZA", "21": "DUELLO INTERNO",
+  "22": "CAMPIONE", "23": "CAMPIONE SCUDERIE", "24": "LA STAGIONE DEL CAMPIONE",   // campioni automatici 05/12/2026
 };
+/* Q1-bis: le stesse 05-08 quando la sessione e' la SPRINT SHOOTOUT */
+const TITOLI_SHOOTOUT = { "05": "POLE SPRINT", "06": "PRIMA FILA SPRINT", "07": "GRIGLIA SPRINT", "08": "SCHIERAMENTO SPRINT" };
 /* chiave di `didascalie.mjs` per codice di grafica (quelle nomi vengono dal
    12/09, i file sono stati rinominati dopo: l'aggancio e' il NUMERO) */
 const CHIAVE_DIDASCALIA = {
   "01": "01-risultato", "02": "02-vincitore", "03": "03-classifica-piloti", "05": "05-pole",
   "06": "06-prima-fila", "07": "07-la-griglia", "08": "08-schieramento", "09": "09-a-punti",
   "12": "12-posizioni-guadagnate", "13": "13-giro-veloce", "14": "14-strategia", "17": "17-riepilogo",
+  "10": "10-sprint",   /* Q1-bis: solo nel modo sprint (la gara non la scrive: resta «solo titolo») */
 };
 const CODA = "#DHNChampionship #F125 #simracing";
 /* ⚠ TELA PIATTA — misurato il 25/09 sulla «09 A PUNTI» nera (quella che una
@@ -129,30 +151,33 @@ async function main() {
   /* ------------------------------------------------ 1. le sessioni del GP */
   const [g] = await sb(`/rest/v1/v_grafica_sessioni_valide?storico_id=eq.${GARA}&select=*`);
   if (!g) throw new Error(`sessione ${GARA}: non c'e' in v_grafica_sessioni_valide`);
-  /* Q1: una QUALIFICA si rende da sola (05-08). Sprint e qualifica sprint no:
-     `v_grafica_sessione` tratta ancora `sprint_qualifica` come una gara (Q1-bis). */
-  const MODO = g.tipo === "qualifica" ? "qualifica" : "gara";
-  if (g.tipo !== "gara" && MODO !== "qualifica")
-    throw new Error(`sessione ${GARA} e' una «${g.tipo}»: si rende partendo dalla GARA (o da una QUALIFICA, solo 05-08)`);
+  /* Q1: una QUALIFICA si rende da sola (05-08). Q1-bis (06/10): anche la
+     SPRINT SHOOTOUT (05-08 «sprint») e la SPRINT (10). Il modo = il tipo. */
+  const SOLE = ["qualifica", "sprint_qualifica", "sprint"];
+  const MODO = SOLE.includes(g.tipo) ? g.tipo : "gara";
+  const SOLO = MODO !== "gara";
+  const A_QUALI = MODO === "qualifica" || MODO === "sprint_qualifica";
+  if (g.tipo !== "gara" && !SOLO)
+    throw new Error(`sessione ${GARA} e' una «${g.tipo}»: si rende partendo dalla GARA, da una QUALIFICA o SPRINT SHOOTOUT (05-08) o da una SPRINT (10)`);
   if (!g.vale_per_classifica && !FORZA)
     throw new Error(`sessione ${GARA} NON vale (${g.riconosciuti}/${g.piloti} piloti riconosciuti): `
       + "e' una lobby di prova. Con --forza si rende lo stesso, ma non va pubblicata.");
   const filtroGP = g.round != null ? `round=eq.${g.round}` : `gp_nome=eq.${encodeURIComponent(g.gp_nome)}`;
-  const vicine = MODO === "qualifica" ? [] : await sb(`/rest/v1/v_grafica_sessioni_valide?select=storico_id,tipo`
+  const vicine = SOLO ? [] : await sb(`/rest/v1/v_grafica_sessioni_valide?select=storico_id,tipo`
     + `&stagione_id=eq.${g.stagione_id}&categoria_id=eq.${g.categoria_id}&${filtroGP}`
     + `&storico_id=lt.${GARA}&vale_per_classifica=is.true&order=storico_id.desc`);
-  const qid = MODO === "qualifica" ? GARA : arg("qualifica") || (vicine.find(s => s.tipo === "qualifica") || {}).storico_id || null;
-  const sid = MODO === "qualifica" ? null : arg("sprint") || (vicine.find(s => s.tipo === "sprint") || {}).storico_id || null;
+  const qid = A_QUALI ? GARA : SOLO ? null : arg("qualifica") || (vicine.find(s => s.tipo === "qualifica") || {}).storico_id || null;
+  const sid = MODO === "sprint" ? GARA : SOLO ? null : arg("sprint") || (vicine.find(s => s.tipo === "sprint") || {}).storico_id || null;
   let categoria = String(g.categoria_id);
   try { const [c] = await sb(`/rest/v1/categoria?id=eq.${g.categoria_id}&select=nome`); if (c) categoria = c.nome; }
   catch (e) { console.log(`  (nome categoria non letto: ${e.message} — resta l'id)`); }
-  if (MODO === "qualifica") console.log(`QUALIFICA ${GARA} · ${categoria} · GP ${g.gp_nome} R${g.round ?? "?"} · solo ${DI_QUALIFICA.join(", ")}`);
+  if (SOLO) console.log(`${MODO.toUpperCase()} ${GARA} · ${categoria} · GP ${g.gp_nome} R${g.round ?? "?"} · solo ${(MODO === "sprint" ? DI_SPRINT : DI_QUALIFICA).join(", ")}`);
   else console.log(`GARA ${GARA} · ${categoria} · GP ${g.gp_nome} R${g.round ?? "?"} · qualifica ${qid ?? "—"} · sprint ${sid ?? "—"}`);
 
   /* ------------------------------------------- 2. un Chromium, tutte insieme */
   const codici = readdirSync(join(PIPE, "grafiche")).filter(f => /^\d\d-.*\.html$/.test(f)).map(f => f.slice(0, 2)).sort();
   const diGara = codici.filter(c => !DI_QUALIFICA.includes(c) && !DI_SPRINT.includes(c));
-  const lavori = MODO === "qualifica" ? [] : [`${GARA}:${diGara.join(",")}`];
+  const lavori = SOLO ? [] : [`${GARA}:${diGara.join(",")}`];
   if (qid) lavori.unshift(`${qid}:${DI_QUALIFICA.filter(c => codici.includes(c)).join(",")}`);
   if (sid) lavori.push(`${sid}:${DI_SPRINT.filter(c => codici.includes(c)).join(",")}`);
 
@@ -171,6 +196,22 @@ async function main() {
   const p = spawnSync(process.execPath, cmd, { stdio: "inherit", env: process.env });
   if (p.status === 3) { const e = new Error("TETTO dei byte Supabase superato: resa fermata, niente pubblicato"); e.codice = 3; throw e; }
   if (!existsSync(esitiFile)) throw new Error(`posta e' uscita con ${p.status} senza scrivere gli esiti`);
+
+  /* CAMPIONI AUTOMATICI (05/12/2026): 22 e 23 hanno la storia DISEGNATA (1080x1920) nella pagina stessa: si scatta quella,
+     non la cornice. Solo se il post e' uscito (= c'e' un campione deciso da questa sessione). */
+  const STORIA_NATIVA = ["22", "23"];
+  const pngStoria = join(lavoro, "png_storia"), esitiStoria = join(lavoro, "esiti_storia.json");
+  const okPost = JSON.parse(readFileSync(esitiFile, "utf8")).esiti.filter(e => e.ok && STORIA_NATIVA.includes(e.file.slice(0, 2)));
+  const nativa = {};
+  if (okPost.length) {
+    const cs = [join(PIPE, "posta.mjs"), "--lavori", `${GARA}:${okPost.map(e => e.file.slice(0, 2)).join(",")}`, "--formato", "storia",
+      "--out", pngStoria, "--tetto-mb", "2", "--esiti", esitiStoria];
+    if (arg("porta")) cs.push("--porta", arg("porta"));
+    const ps = spawnSync(process.execPath, cs, { stdio: "inherit", env: process.env });
+    if (existsSync(esitiStoria)) for (const e of JSON.parse(readFileSync(esitiStoria, "utf8")).esiti)
+      if (e.ok) nativa[e.file.slice(0, 2)] = join(pngStoria, e.nome);
+    console.log(`  storie disegnate: ${Object.keys(nativa).join(", ") || "nessuna"} (posta storia uscita con ${ps.status})`);
+  }
   const E = JSON.parse(readFileSync(esitiFile, "utf8"));
 
   /* ---------------------------------------------- 3. dati per le didascalie */
@@ -180,9 +221,11 @@ async function main() {
   const righe = vista("v_grafica_sessione", GARA) || [];
   const classifica = vista("v_grafica_classifica_piloti", GARA) || [];
   const r0 = righe[0] || {};
+  const sessDid = { storico_id: Number(GARA), gp_nome: r0.gp_nome ?? g.gp_nome, gp_cc: r0.gp_cc, round: r0.round ?? g.round };
   const GEN = !righe.length ? {} : MODO === "qualifica" ? componiDidascalieQualifica({
-    sessione: { storico_id: Number(GARA), gp_nome: r0.gp_nome ?? g.gp_nome, gp_cc: r0.gp_cc, round: r0.round ?? g.round },
-    righe }) : componiDidascalie({
+    sessione: sessDid,
+    righe }) : MODO === "sprint_qualifica" ? componiDidascalieQualifica({ sessione: sessDid, righe, sprint: true })
+    : MODO === "sprint" ? componiDidascalieSprint({ sessione: sessDid, righe }) : componiDidascalie({
     sessione: { storico_id: Number(GARA), gp_nome: r0.gp_nome ?? g.gp_nome, gp_cc: r0.gp_cc, round: r0.round ?? g.round },
     righe, classifica });
   const testaGP = () => {
@@ -198,6 +241,7 @@ async function main() {
   rmSync(dest, { recursive: true, force: true });
   mkdirSync(join(dest, "min"), { recursive: true });
   const voci = [], saltate = [];
+  const titoloDi = c => (MODO === "sprint_qualifica" && TITOLI_SHOOTOUT[c]) || TITOLI[c];
   /* storia a cornice (storia/componi.mjs): senza fondo niente storie, ma la resa va avanti */
   const fondoOk = existsSync(FONDO);
   const erroriStorie = fondoOk ? [] : [`manca storia/fondo.png: niente storie in questa resa`];
@@ -221,7 +265,7 @@ async function main() {
     let storia = null;
     if (fondoOk) {
       try {
-        storia = await faiStoria(sorg, dest, nome);
+        storia = nativa[codice] ? await storiaNativa(nativa[codice], dest, nome) : await faiStoria(sorg, dest, nome);
         storia.url = BASE ? `${BASE}/gare/${GARA}/storie/${encodeURIComponent(nome)}` : null;
       }
       catch (err) { console.log(`  ⚠ storia di ${nome} NON fatta: ${err.message}`); storia = null; erroriStorie.push(`${nome}: ${err.message}`); }
@@ -230,7 +274,7 @@ async function main() {
     const k = CHIAVE_DIDASCALIA[codice];
     if (k && GEN[k]) { did = GEN[k]; origine = "generata dai dati"; }
     else if (righe.length) {
-      did = `${TITOLI[codice] || e.file.slice(3, -5).toUpperCase()} — ${testaGP()}\n${categoria}\n\n${CODA}`;
+      did = `${titoloDi(codice) || e.file.slice(3, -5).toUpperCase()} — ${testaGP()}\n${categoria}\n\n${CODA}`;
       origine = "solo titolo (da completare)";
     }
     const ig = controllaImmagine({ nome, ...m }, "instagram");
@@ -238,7 +282,7 @@ async function main() {
     const dIg = controllaDidascalia(did, "instagram");
     const url = BASE ? `${BASE}/gare/${GARA}/${encodeURIComponent(nome)}` : null;
     voci.push({
-      codice, titolo: TITOLI[codice] || null, file: nome, miniatura: `min/${nome}`,
+      codice, titolo: titoloDi(codice) || null, file: nome, miniatura: `min/${nome}`,
       url, url_miniatura: BASE ? `${BASE}/gare/${GARA}/min/${encodeURIComponent(nome)}` : null,
       sessione: Number(e.storico), larghezza: m.larghezza, altezza: m.altezza, byte: m.byte,
       miniatura_misure: `${mm.larghezza}x${mm.altezza}`, deviazione_pixel: Number(dev.toFixed(1)),
@@ -275,7 +319,7 @@ async function main() {
   writeFileSync(join(dest, "manifesto.json"), JSON.stringify(manifesto, null, 1));
   rmSync(join(STAGING, "_lavoro"), { recursive: true, force: true });
 
-  console.log(`\n${MODO === "qualifica" ? "QUALIFICA" : "GARA"} ${GARA} (${categoria}, ${stato.toUpperCase()}): ${voci.length} JPEG · ${saltate.length} scartate · `
+  console.log(`\n${MODO.toUpperCase()} ${GARA} (${categoria}, ${stato.toUpperCase()}): ${voci.length} JPEG · ${saltate.length} scartate · `
     + `Supabase ${(supabase.byte / 1048576).toFixed(2)} MB in ${supabase.richieste} richieste `
     + `(${supabase.dalla_cache} riusate dalla cache) · ${manifesto.storie} storie · ${manifesto.secondi} s`);
   for (const s of saltate) console.log(`  ✗ ${s.codice} (sessione ${s.sessione}): ${s.motivo}`);

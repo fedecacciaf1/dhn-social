@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 791 152" width="791" height="152" xmlns:c2pa="http://c2pa.org/manifest">
+  <!-- DHN — la linea ECG del marchio, LISCIA (A-01, 23/09/2026, scelta di Cava:
+       «un'ecg piu' fluida e lineale, spezzettata cosi' non mi piace»).
+       I vertici sono ripresi punto per punto da dhn-ecg.png (791x152, la linea
+       ritagliata dai pixel del logo): stessa forma, ma un tratto solo con gli
+       angoli arrotondati invece dei pezzi lasciati dall'erosione.
+       Si usa come MASCHERA (mask-image): il colore lo mette chi la usa. -->
+  <path d="M 0 109 L 98 109 L 110 90 L 130 148 L 166 35 L 185 131 L 201 104 L 212 109 C 270 108 330 70 372 6 L 380 72 Q 383 89 398 89 L 791 89"
+        fill="none" stroke="#000" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

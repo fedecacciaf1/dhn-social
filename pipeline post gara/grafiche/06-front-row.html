@@ -53,19 +53,21 @@
   function chi(r, quale) {
     var logo = DHN.logo(r.logo_da_stampare);
     return '<div class="chi ' + quale + '">' +
-      '<div class="targhetta">' + (r.pos === 1 ? "P1 · POLE" : "P" + esc(r.pos)) + '</div>' +
+      '<div class="targhetta">' + (r.pos === 1 ? (SPRINT_Q ? "P1 · POLE SPRINT" : "P1 · POLE") : "P" + esc(r.pos)) + '</div>' +
       '<div class="n"><span class="metallo">' + PEZZI.nome(r) + '</span></div>' +
       '<div class="t">' +
         (logo ? '<img src="' + esc(logo) + '" alt="" onerror="this.remove()">' : '') +
         '<span class="sq">' + esc(r.scuderia_da_stampare || "—") + '</span>' +
         '<span>' + esc(r.best_str || "—") + '</span></div></div>';
   }
+  var SPRINT_Q = false;   /* Q1-bis 06/10/2026: prima fila della SPRINT SHOOTOUT */
   function fascio(r) { return '<div class="fascio" style="' + PEZZI.tinte(r) + '"><i></i></div>'; }
 
   try {
     var id = DHN.param("storico_id", null);
     if (!id && !DHN.BANCO) { var u = await DHN.ultimaBuona("qualifica"); if (!u) throw new Error("nessuna qualifica valida"); id = u.storico_id; }
     var s = await DHN.sessione(id);
+    SPRINT_Q = s.info.tipo === "sprint_qualifica";
     var a = s.righe.find(function (r) { return r.pos === 1; });
     var b = s.righe.find(function (r) { return r.pos === 2; });
     if (!a || !b) throw new Error("qualifica " + id + ": servono almeno due piloti");
@@ -79,7 +81,7 @@
         posto(b, "p2") + posto(a, "p1") +
         '<div class="vignetta"></div>' +
         '<div class="parola"><span class="metallo">PRIMA FILA</span></div>' +
-        '<div class="occ">' + esc(DHN.occhiello(s.info)) + '</div>' +
+        '<div class="occ">' + esc(DHN.occhiello(s.info) + (SPRINT_Q ? "  ·  SPRINT SHOOTOUT" : "")) + '</div>' +
         chi(b, "p2") + chi(a, "p1") +
         '<img class="marchione" src="' + esc(DHN.BRAND) + '" alt="">' +
       '</div>';

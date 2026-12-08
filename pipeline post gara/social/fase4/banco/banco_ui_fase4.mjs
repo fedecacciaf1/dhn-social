@@ -38,7 +38,7 @@ function q(table){
 export function createClient(){
   return {
     auth:{getSession:async()=>({data:{session:{user:{id:"u1"},access_token:"x"}}}),onAuthStateChange(){return {data:{subscription:{unsubscribe(){}}}}},signOut:async()=>({})},
-    from:q, rpc:async(nome,arg)=>{ store.rpc.push({nome,arg}); const p=store.post.find(x=>x.id===arg?.p_id); if(nome==="social_annulla"&&p){p.stato="annullato";p.annullato_da_email="fede@dhn.it";} if(nome==="social_sposta"&&p){p.programmato_per=arg.p_quando;} return {data:p||null,error:null}; }, channel(){const c={on(){return c},subscribe(){return c}};return c}, removeChannel(){},
+    from:q, rpc:async(nome,arg)=>{ if(nome==="pannello_oggi") return {data:{prossimi:[],dg:[],gare_senza_post:[],social:{ultimi:[]},caschi:{}},error:null}; store.rpc.push({nome,arg}); const p=store.post.find(x=>x.id===arg?.p_id); if(nome==="social_annulla"&&p){p.stato="annullato";p.annullato_da_email="fede@dhn.it";} if(nome==="social_sposta"&&p){p.programmato_per=arg.p_quando;} return {data:p||null,error:null}; }, channel(){const c={on(){return c},subscribe(){return c}};return c}, removeChannel(){},
     storage:{from(){return {getPublicUrl:()=>({data:{publicUrl:""}}),upload:async()=>({})}}},
     functions:{async invoke(nome,{body}){
       store.invoke.push({nome,body:JSON.parse(JSON.stringify(body))});
@@ -58,7 +58,7 @@ export function createClient(){
   };
 }`;
 
-const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" });
+const b = await chromium.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium" });
 let ok = 0, no = 0;
 const prova = (nome, cond, info) => { if (cond) { ok++; console.log("  ok  " + nome); } else { no++; console.log("  NO  " + nome + (info !== undefined ? " → " + JSON.stringify(info) : "")); } };
 
@@ -72,6 +72,10 @@ async function pagina(viewport, o = {}) {
   await ctx.route("**/*", async (r) => {
     const u = new URL(r.request().url());
     if (u.host === "dhn.test" && u.pathname === "/admin.html") return r.fulfill({ body: HTML, headers: { "content-type": "text/html; charset=utf-8", "content-security-policy": CSP } });
+    /* P2b (04/10): il pannello ora parte dalla home Oggi, che chiede rpc pannello_oggi: il finto risponde vuoto (non entra nei conteggi rpc del Social). */
+    /* P2a (04/10): i file accanto ad admin.html (admin/comune.js, admin/moduli/*.js) dalla cartella del sito */
+    if (u.host === "dhn.test") { const __f = (process.env.SITO || (process.env.ADMIN || "/mnt/user-data/uploads/RJDHN/sito/admin.html").replace(/[^/]*$/, "")) + decodeURIComponent(u.pathname).replace(/^\//, "");
+      try { return r.fulfill({ body: readFileSync(__f.split("?")[0]), headers: { "content-type": __f.endsWith(".js") ? "text/javascript" : __f.endsWith(".png") ? "image/png" : "application/octet-stream" } }); } catch { return r.fulfill({ status: 204, body: "" }); } }
     if (u.host === "cdn.jsdelivr.net" && u.pathname.includes("supabase-js")) return r.fulfill({ body: FAKE_SB, headers: { "content-type": "text/javascript", "access-control-allow-origin": "*" } });
     if (u.host === "fedecacciaf1.github.io") {
       const h = { "access-control-allow-origin": "*" };
@@ -87,6 +91,8 @@ async function pagina(viewport, o = {}) {
   await pg.goto("https://dhn.test/admin.html");
   await pg.waitForSelector('[data-mod="social"]', { timeout: 15000 });
   await pg.click('[data-mod="social"]');
+  /* C1 (04/10): la scheda Social si apre sul Calendario; i banchi di prima lavorano sulla Libreria */
+  await pg.waitForSelector('[data-vista="grafiche"]', { timeout: 10000 }); await pg.click('[data-vista="grafiche"]');
   await pg.waitForSelector(".soc-th", { timeout: 10000 });
   return { ctx, pg, esterne, dialoghi };
 }
@@ -164,7 +170,7 @@ const vai = (pg, sel) => pg.click(sel);
   prova("dopo l'uscita la scelta si chiude", await pg.isHidden("#socBar"));
 
   /* ---- Coda ---- */
-  await pg.click('[data-vista="coda"]');
+  await pg.click('[data-vista="coda"]'); await pg.click('[data-modo="lista"]');
   await pg.waitForSelector("#socCard11");
   const testo = await pg.textContent("#socCoda");
   prova("Coda: sezione «Da guardare» col post fermo (13) in testa", /Da guardare \(1\)/.test(testo) && (await pg.$$eval(".soc-card", (e) => e.map((x) => x.id)))[0] === "socCard13");
@@ -173,8 +179,8 @@ const vai = (pg, sel) => pg.click(sel);
   prova("Coda: la PROVA uscita è marcata PROVA", /PROVA/.test(await pg.textContent("#socCard14")));
   prova("Coda: 21:00 sul post 11", /21:00/.test(await pg.textContent("#socCard11 .soc-cora")));
   await pg.screenshot({ path: "shot4/PC_5_coda_lista.png", fullPage: true });
-  await pg.click('[data-modo="settimana"]');
-  prova("Settimana: 7 colonne", (await pg.$$(".soc-wcol")).length === 7);
+  await pg.click('[data-modo="settimana"]'); await pg.waitForSelector(".fc-timegrid");
+  prova("Settimana (FullCalendar): 7 colonne", (await pg.$$(".fc-col-header-cell")).length === 7);
   await pg.screenshot({ path: "shot4/PC_6_coda_settimana.png", fullPage: true });
   await pg.click('[data-modo="lista"]');
   /* sposta */
@@ -204,7 +210,7 @@ const vai = (pg, sel) => pg.click(sel);
 /* ---- admin (non super): i post degli altri senza pulsanti ---- */
 {
   const { ctx, pg, esterne } = await pagina({ width: 1400, height: 900 }, { ruolo: "admin" });
-  await pg.click('[data-vista="coda"]'); await pg.waitForSelector("#socCard12");
+  await pg.click('[data-vista="coda"]'); await pg.click('[data-modo="lista"]'); await pg.waitForSelector("#socCard12");
   prova("admin: sul post di Luca niente Sposta/Annulla, sul suo sì", !(await pg.$('#socCard12 [data-azione]')) && !!(await pg.$('#socCard11 [data-azione="sposta"]')));
   await ctx.close();
 }
@@ -221,12 +227,12 @@ const vai = (pg, sel) => pg.click(sel);
   const q = (await S(pg)).invoke.find((x) => x.body.azione === "pubblica").body.quando;
   prova("telefono con fuso di New York: «Domani 19:00» è comunque le 19:00 di ROMA", q === I(tra(1, 19)), q);
   await pg.click("#socX");
-  await pg.click('[data-vista="coda"]'); await pg.waitForSelector("#socCard11");
+  await pg.click('[data-vista="coda"]'); await pg.click('[data-modo="lista"]'); await pg.waitForSelector("#socCard11");
   prova("telefono: Coda senza scorrimento orizzontale", await pg.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
   prova("telefono: la Coda mostra le ore di Roma (21:00)", /21:00/.test(await pg.textContent("#socCard11 .soc-cora")));
   await pg.screenshot({ path: "shot4/TEL_2_coda.png", fullPage: true });
-  await pg.click('[data-modo="settimana"]');
-  prova("telefono: Settimana diventa una colonna sola, senza scorrimento", await pg.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
+  await pg.click('[data-modo="settimana"]'); await pg.waitForSelector(".fc-timegrid");
+  prova("telefono: Settimana (3 giorni) senza scorrimento orizzontale", await pg.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
   await pg.screenshot({ path: "shot4/TEL_3_settimana.png", fullPage: true });
   await pg.click('[data-vista="grafiche"]'); await pg.waitForSelector(".soc-th");
   await pg.click("#socCar"); await pg.click('.soc-th[data-i="1"]'); await pg.click('.soc-th[data-i="2"]');

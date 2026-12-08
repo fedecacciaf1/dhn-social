@@ -1,0 +1,1730 @@
+{
+ "1004173679405580349": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 429,
+   "altezza": 852,
+   "tocca_fondo": false,
+   "byte": 258644,
+   "sorgente": "parla_intera f0078",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 446,
+   "altezza": 897,
+   "tocca_fondo": false,
+   "byte": 284655,
+   "sorgente": "parla_intera f0138",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 111,
+    "cima_px": 7,
+    "altezza_img": 897,
+    "larghezza_img": 446,
+    "cima_frazione": 0.0078,
+    "metodo": "atteso per l'inquadratura"
+   }
+  },
+  "A_storia": {
+   "larghezza": 434,
+   "altezza": 787,
+   "tocca_fondo": false,
+   "byte": 228876,
+   "sorgente": "carica_intera f0030",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 468,
+   "altezza": 913,
+   "tocca_fondo": false,
+   "byte": 259457,
+   "sorgente": "carica_intera f0120",
+   "approvata": false
+  }
+ },
+ "1004695793975967837": {
+  "ripiego_sito": false,
+  "inquadratura": "mezza",
+  "A_post": {
+   "larghezza": 392,
+   "altezza": 799,
+   "tocca_fondo": true,
+   "byte": 282527,
+   "sorgente": "pugno_mezza f0054",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 460,
+   "altezza": 819,
+   "tocca_fondo": true,
+   "byte": 322992,
+   "sorgente": "pugno_mezza f0078",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 157,
+    "cima_px": 11,
+    "altezza_img": 819,
+    "larghezza_img": 460,
+    "cima_frazione": 0.0134,
+    "metodo": "atteso per l'inquadratura"
+   }
+  },
+  "A_storia": {
+   "larghezza": 587,
+   "altezza": 786,
+   "tocca_fondo": true,
+   "byte": 347436,
+   "sorgente": "saluta_mezza f0048",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 460,
+   "altezza": 819,
+   "tocca_fondo": true,
+   "byte": 322992,
+   "sorgente": "pugno_mezza f0078",
+   "approvata": false
+  }
+ },
+ "1022242893219495946": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 285,
+   "altezza": 861,
+   "tocca_fondo": false,
+   "byte": 224629,
+   "sorgente": "esulta_intera f0054",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 364,
+   "altezza": 662,
+   "tocca_fondo": false,
+   "byte": 200633,
+   "sorgente": "esulta_intera f0030",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 111,
+    "cima_px": 17,
+    "altezza_img": 662,
+    "larghezza_img": 364,
+    "cima_frazione": 0.0257,
+    "metodo": "atteso per l'inquadratura"
+   }
+  },
+  "A_storia": {
+   "larghezza": 347,
+   "altezza": 698,
+   "tocca_fondo": false,
+   "byte": 208090,
+   "sorgente": "esulta_intera f0072",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 293,
+   "altezza": 640,
+   "tocca_fondo": false,
+   "byte": 195090,
+   "sorgente": "esulta_intera f0024",
+   "approvata": false
+  }
+ },
+ "1051290319636934677": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 352,
+   "altezza": 840,
+   "tocca_fondo": false,
+   "byte": 247824,
+   "sorgente": "punta_intera f0054",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 384,
+   "altezza": 882,
+   "tocca_fondo": false,
+   "byte": 280868,
+   "sorgente": "punta_intera f0120",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 130,
+    "cima_px": 12,
+    "altezza_img": 882,
+    "larghezza_img": 384,
+    "cima_frazione": 0.0136,
+    "metodo": "misurato"
+   }
+  },
+  "A_storia": {
+   "larghezza": 365,
+   "altezza": 899,
+   "tocca_fondo": false,
+   "byte": 300388,
+   "sorgente": "punta_intera f0174",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 382,
+   "altezza": 832,
+   "tocca_fondo": false,
+   "byte": 244295,
+   "sorgente": "punta_intera f0030",
+   "approvata": false
+  }
+ },
+ "1071852146137514005": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 459,
+   "altezza": 854,
+   "tocca_fondo": false,
+   "byte": 231862,
+   "sorgente": "carica_intera f0108",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 466,
+   "altezza": 764,
+   "tocca_fondo": false,
+   "byte": 216393,
+   "sorgente": "carica_intera f0042",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 111,
+    "cima_px": 28,
+    "altezza_img": 764,
+    "larghezza_img": 466,
+    "cima_frazione": 0.0366,
+    "metodo": "atteso per l'inquadratura"
+   }
+  },
+  "A_storia": {
+   "larghezza": 302,
+   "altezza": 795,
+   "tocca_fondo": false,
+   "byte": 215370,
+   "sorgente": "carica_intera f0012",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 466,
+   "altezza": 764,
+   "tocca_fondo": false,
+   "byte": 216393,
+   "sorgente": "carica_intera f0042",
+   "approvata": false
+  }
+ },
+ "1082417239753506996": {
+  "ripiego_sito": false,
+  "inquadratura": "mezza",
+  "A_post": {
+   "larghezza": 424,
+   "altezza": 909,
+   "tocca_fondo": true,
+   "byte": 325092,
+   "sorgente": "festa_mezza f0036",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 520,
+   "altezza": 787,
+   "tocca_fondo": true,
+   "byte": 334391,
+   "sorgente": "festa_mezza f0078",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 157,
+    "cima_px": 8,
+    "altezza_img": 787,
+    "larghezza_img": 520,
+    "cima_frazione": 0.0102,
+    "metodo": "atteso per l'inquadratura"
+   }
+  },
+  "A_storia": {
+   "larghezza": 615,
+   "altezza": 947,
+   "tocca_fondo": true,
+   "byte": 503695,
+   "sorgente": "sfida_mezza f0120",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 520,
+   "altezza": 787,
+   "tocca_fondo": true,
+   "byte": 334391,
+   "sorgente": "festa_mezza f0078",
+   "approvata": false
+  }
+ },
+ "1142184700731994222": {
+  "ripiego_sito": false,
+  "inquadratura": "mezza",
+  "A_post": {
+   "larghezza": 429,
+   "altezza": 1075,
+   "tocca_fondo": true,
+   "byte": 409087,
+   "sorgente": "esulta_mezza f0048",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 550,
+   "altezza": 794,
+   "tocca_fondo": true,
+   "byte": 379862,
+   "sorgente": "esulta_mezza f0072",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 164,
+    "cima_px": 11,
+    "altezza_img": 794,
+    "larghezza_img": 550,
+    "cima_frazione": 0.0139,
+    "metodo": "misurato"
+   }
+  },
+  "A_storia": {
+   "larghezza": 435,
+   "altezza": 805,
+   "tocca_fondo": true,
+   "byte": 395127,
+   "sorgente": "esulta_mezza f0090",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 627,
+   "altezza": 788,
+   "tocca_fondo": true,
+   "byte": 363590,
+   "sorgente": "esulta_mezza f0066",
+   "approvata": false
+  }
+ },
+ "1142533268135219270": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 333,
+   "altezza": 825,
+   "tocca_fondo": false,
+   "byte": 217747,
+   "sorgente": "rally_intera f0060",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 692,
+   "altezza": 874,
+   "tocca_fondo": false,
+   "byte": 262853,
+   "sorgente": "rally_intera f0132",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 128,
+    "cima_px": 23,
+    "altezza_img": 874,
+    "larghezza_img": 692,
+    "cima_frazione": 0.0263,
+    "metodo": "misurato"
+   }
+  },
+  "A_storia": {
+   "larghezza": 339,
+   "altezza": 862,
+   "tocca_fondo": false,
+   "byte": 248541,
+   "sorgente": "rally_intera f0174",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 294,
+   "altezza": 941,
+   "tocca_fondo": false,
+   "byte": 232187,
+   "sorgente": "rally_intera f0090",
+   "approvata": false
+  }
+ },
+ "1142902569816031344": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 368,
+   "altezza": 948,
+   "tocca_fondo": false,
+   "byte": 295416,
+   "sorgente": "tifo_intera f0114",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 448,
+   "altezza": 1054,
+   "tocca_fondo": true,
+   "byte": 380478,
+   "sorgente": "vittoria_mezza f0140",
+   "approvata": true,
+   "casco": {
+    "larghezza_px": 173,
+    "cima_px": 249,
+    "altezza_img": 1054,
+    "larghezza_img": 448,
+    "cima_frazione": 0.2362,
+    "metodo": "misurato"
+   }
+  },
+  "A_storia": {
+   "larghezza": 397,
+   "altezza": 895,
+   "tocca_fondo": false,
+   "byte": 273060,
+   "sorgente": "tifo_intera f0018",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 333,
+   "altezza": 926,
+   "tocca_fondo": false,
+   "byte": 275464,
+   "sorgente": "tifo_intera f0054",
+   "approvata": false
+  }
+ },
+ "1194708056555147395": {
+  "ripiego_sito": false,
+  "inquadratura": "mezza",
+  "A_post": {
+   "larghezza": 551,
+   "altezza": 857,
+   "tocca_fondo": true,
+   "byte": 519503,
+   "sorgente": "tifo_mezza f0108",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 640,
+   "altezza": 854,
+   "tocca_fondo": true,
+   "byte": 522030,
+   "sorgente": "tifo_mezza f0078",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 157,
+    "cima_px": 69,
+    "altezza_img": 854,
+    "larghezza_img": 640,
+    "cima_frazione": 0.0808,
+    "metodo": "atteso per l'inquadratura"
+   }
+  },
+  "A_storia": {
+   "larghezza": 507,
+   "altezza": 894,
+   "tocca_fondo": true,
+   "byte": 521250,
+   "sorgente": "tifo_mezza f0060",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 634,
+   "altezza": 838,
+   "tocca_fondo": true,
+   "byte": 490652,
+   "sorgente": "tifo_mezza f0018",
+   "approvata": false
+  }
+ },
+ "1237114555700871260": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 406,
+   "altezza": 853,
+   "tocca_fondo": false,
+   "byte": 279595,
+   "sorgente": "pollice_intera f0162",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 476,
+   "altezza": 806,
+   "tocca_fondo": false,
+   "byte": 277280,
+   "sorgente": "pollice_intera f0054",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 111,
+    "cima_px": 129,
+    "altezza_img": 806,
+    "larghezza_img": 476,
+    "cima_frazione": 0.16,
+    "metodo": "atteso per l'inquadratura"
+   }
+  },
+  "A_storia": {
+   "larghezza": 396,
+   "altezza": 728,
+   "tocca_fondo": false,
+   "byte": 231834,
+   "sorgente": "pollice_intera f0108",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 457,
+   "altezza": 751,
+   "tocca_fondo": false,
+   "byte": 250613,
+   "sorgente": "pollice_intera f0084",
+   "approvata": false
+  }
+ },
+ "1265005257214267422": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 644,
+   "altezza": 815,
+   "tocca_fondo": false,
+   "byte": 272588,
+   "sorgente": "indica_intera f0048",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 551,
+   "altezza": 854,
+   "tocca_fondo": false,
+   "byte": 281107,
+   "sorgente": "indica_intera f0072",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 134,
+    "cima_px": 98,
+    "altezza_img": 854,
+    "larghezza_img": 551,
+    "cima_frazione": 0.1148,
+    "metodo": "misurato"
+   }
+  },
+  "A_storia": {
+   "larghezza": 314,
+   "altezza": 897,
+   "tocca_fondo": false,
+   "byte": 266830,
+   "sorgente": "indica_intera f0096",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 404,
+   "altezza": 821,
+   "tocca_fondo": false,
+   "byte": 255867,
+   "sorgente": "indica_intera f0024",
+   "approvata": false
+  }
+ },
+ "1325433594163757176": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 484,
+   "altezza": 738,
+   "tocca_fondo": false,
+   "byte": 215807,
+   "sorgente": "vittoria_intera f0036",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 375,
+   "altezza": 964,
+   "tocca_fondo": false,
+   "byte": 272169,
+   "sorgente": "vittoria_intera f0174",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 111,
+    "cima_px": 162,
+    "altezza_img": 964,
+    "larghezza_img": 375,
+    "cima_frazione": 0.168,
+    "metodo": "atteso per l'inquadratura"
+   }
+  },
+  "A_storia": {
+   "larghezza": 423,
+   "altezza": 842,
+   "tocca_fondo": false,
+   "byte": 283100,
+   "sorgente": "pollice_intera f0168",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 387,
+   "altezza": 744,
+   "tocca_fondo": false,
+   "byte": 215168,
+   "sorgente": "pollice_intera f0126",
+   "approvata": false
+  }
+ },
+ "1331671594178838612": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 239,
+   "altezza": 876,
+   "tocca_fondo": false,
+   "byte": 236118,
+   "sorgente": "sfida_intera f0054",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 302,
+   "altezza": 932,
+   "tocca_fondo": false,
+   "byte": 283631,
+   "sorgente": "sfida_intera f0138",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 111,
+    "cima_px": 10,
+    "altezza_img": 932,
+    "larghezza_img": 302,
+    "cima_frazione": 0.0107,
+    "metodo": "atteso per l'inquadratura"
+   }
+  },
+  "A_storia": {
+   "larghezza": 245,
+   "altezza": 867,
+   "tocca_fondo": false,
+   "byte": 229855,
+   "sorgente": "sfida_intera f0030",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 284,
+   "altezza": 921,
+   "tocca_fondo": false,
+   "byte": 280812,
+   "sorgente": "sfida_intera f0126",
+   "approvata": false
+  }
+ },
+ "1333466936348119054": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 484,
+   "altezza": 738,
+   "tocca_fondo": false,
+   "byte": 216835,
+   "sorgente": "vittoria_intera f0036",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 375,
+   "altezza": 964,
+   "tocca_fondo": false,
+   "byte": 272945,
+   "sorgente": "vittoria_intera f0174",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 111,
+    "cima_px": 162,
+    "altezza_img": 964,
+    "larghezza_img": 375,
+    "cima_frazione": 0.168,
+    "metodo": "atteso per l'inquadratura"
+   }
+  },
+  "A_storia": {
+   "larghezza": 423,
+   "altezza": 842,
+   "tocca_fondo": false,
+   "byte": 283902,
+   "sorgente": "pollice_intera f0168",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 387,
+   "altezza": 744,
+   "tocca_fondo": false,
+   "byte": 215382,
+   "sorgente": "pollice_intera f0126",
+   "approvata": false
+  }
+ },
+ "1381345383145406625": {
+  "ripiego_sito": false,
+  "inquadratura": "mezza",
+  "A_post": {
+   "larghezza": 551,
+   "altezza": 857,
+   "tocca_fondo": true,
+   "byte": 417057,
+   "sorgente": "tifo_mezza f0108",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 640,
+   "altezza": 854,
+   "tocca_fondo": true,
+   "byte": 425738,
+   "sorgente": "tifo_mezza f0078",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 157,
+    "cima_px": 69,
+    "altezza_img": 854,
+    "larghezza_img": 640,
+    "cima_frazione": 0.0808,
+    "metodo": "atteso per l'inquadratura"
+   }
+  },
+  "A_storia": {
+   "larghezza": 507,
+   "altezza": 894,
+   "tocca_fondo": true,
+   "byte": 411977,
+   "sorgente": "tifo_mezza f0060",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 634,
+   "altezza": 838,
+   "tocca_fondo": true,
+   "byte": 406246,
+   "sorgente": "tifo_mezza f0018",
+   "approvata": false
+  }
+ },
+ "1382440090302808157": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 368,
+   "altezza": 948,
+   "tocca_fondo": false,
+   "byte": 293257,
+   "sorgente": "tifo_intera f0114",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 590,
+   "altezza": 1062,
+   "tocca_fondo": true,
+   "byte": 423669,
+   "sorgente": "rally_mezza f0140",
+   "approvata": true,
+   "casco": {
+    "larghezza_px": 182,
+    "cima_px": 222,
+    "altezza_img": 1062,
+    "larghezza_img": 590,
+    "cima_frazione": 0.209,
+    "metodo": "misurato"
+   }
+  },
+  "A_storia": {
+   "larghezza": 397,
+   "altezza": 895,
+   "tocca_fondo": false,
+   "byte": 270443,
+   "sorgente": "tifo_intera f0018",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 333,
+   "altezza": 926,
+   "tocca_fondo": false,
+   "byte": 272049,
+   "sorgente": "tifo_intera f0054",
+   "approvata": false
+  }
+ },
+ "1446100188555907203": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 644,
+   "altezza": 815,
+   "tocca_fondo": false,
+   "byte": 281577,
+   "sorgente": "indica_intera f0048",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 551,
+   "altezza": 854,
+   "tocca_fondo": false,
+   "byte": 291066,
+   "sorgente": "indica_intera f0072",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 134,
+    "cima_px": 98,
+    "altezza_img": 854,
+    "larghezza_img": 551,
+    "cima_frazione": 0.1148,
+    "metodo": "misurato"
+   }
+  },
+  "A_storia": {
+   "larghezza": 314,
+   "altezza": 897,
+   "tocca_fondo": false,
+   "byte": 282051,
+   "sorgente": "indica_intera f0096",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 404,
+   "altezza": 821,
+   "tocca_fondo": false,
+   "byte": 260743,
+   "sorgente": "indica_intera f0024",
+   "approvata": false
+  }
+ },
+ "1482720147042205847": {
+  "ripiego_sito": true,
+  "motivo": "nessuna posa intera o mezza (solo casco)"
+ },
+ "1494428759049375995": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 285,
+   "altezza": 824,
+   "tocca_fondo": false,
+   "byte": 259432,
+   "sorgente": "pollice_intera f0054",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 374,
+   "altezza": 726,
+   "tocca_fondo": false,
+   "byte": 218686,
+   "sorgente": "pollice_intera f0114",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 111,
+    "cima_px": 142,
+    "altezza_img": 726,
+    "larghezza_img": 374,
+    "cima_frazione": 0.1956,
+    "metodo": "atteso per l'inquadratura"
+   }
+  },
+  "A_storia": {
+   "larghezza": 291,
+   "altezza": 845,
+   "tocca_fondo": false,
+   "byte": 285498,
+   "sorgente": "pollice_intera f0024",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 377,
+   "altezza": 733,
+   "tocca_fondo": false,
+   "byte": 219104,
+   "sorgente": "pollice_intera f0120",
+   "approvata": false
+  }
+ },
+ "1499280150393524316": {
+  "ripiego_sito": false,
+  "inquadratura": "mezza",
+  "A_post": {
+   "larghezza": 429,
+   "altezza": 1075,
+   "tocca_fondo": true,
+   "byte": 358261,
+   "sorgente": "esulta_mezza f0048",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 550,
+   "altezza": 794,
+   "tocca_fondo": true,
+   "byte": 325884,
+   "sorgente": "esulta_mezza f0072",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 164,
+    "cima_px": 11,
+    "altezza_img": 794,
+    "larghezza_img": 550,
+    "cima_frazione": 0.0139,
+    "metodo": "misurato"
+   }
+  },
+  "A_storia": {
+   "larghezza": 829,
+   "altezza": 1053,
+   "tocca_fondo": true,
+   "byte": 485419,
+   "sorgente": "carica_mezza f0120",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 806,
+   "altezza": 888,
+   "tocca_fondo": true,
+   "byte": 446697,
+   "sorgente": "carica_mezza f0024",
+   "approvata": false
+  }
+ },
+ "1499859592056668292": {
+  "ripiego_sito": false,
+  "inquadratura": "mezza",
+  "A_post": {
+   "larghezza": 429,
+   "altezza": 1075,
+   "tocca_fondo": true,
+   "byte": 406629,
+   "sorgente": "esulta_mezza f0048",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 550,
+   "altezza": 794,
+   "tocca_fondo": true,
+   "byte": 377282,
+   "sorgente": "esulta_mezza f0072",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 164,
+    "cima_px": 11,
+    "altezza_img": 794,
+    "larghezza_img": 550,
+    "cima_frazione": 0.0139,
+    "metodo": "misurato"
+   }
+  },
+  "A_storia": {
+   "larghezza": 510,
+   "altezza": 964,
+   "tocca_fondo": true,
+   "byte": 454859,
+   "sorgente": "pollice_mezza f0168",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 627,
+   "altezza": 788,
+   "tocca_fondo": true,
+   "byte": 360920,
+   "sorgente": "esulta_mezza f0066",
+   "approvata": false
+  }
+ },
+ "1506740012924928092": {
+  "ripiego_sito": true,
+  "motivo": "nessuna posa intera o mezza (solo basso)"
+ },
+ "384007315252183041": {
+  "ripiego_sito": false,
+  "inquadratura": "mezza",
+  "A_post": {
+   "larghezza": 829,
+   "altezza": 1053,
+   "tocca_fondo": true,
+   "byte": 500309,
+   "sorgente": "carica_mezza f0120",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 806,
+   "altezza": 888,
+   "tocca_fondo": true,
+   "byte": 458165,
+   "sorgente": "carica_mezza f0024",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 157,
+    "cima_px": 57,
+    "altezza_img": 888,
+    "larghezza_img": 806,
+    "cima_frazione": 0.0642,
+    "metodo": "atteso per l'inquadratura"
+   }
+  },
+  "A_storia": {
+   "larghezza": 594,
+   "altezza": 843,
+   "tocca_fondo": true,
+   "byte": 381314,
+   "sorgente": "carica_mezza f0156",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 755,
+   "altezza": 838,
+   "tocca_fondo": true,
+   "byte": 440153,
+   "sorgente": "carica_mezza f0042",
+   "approvata": false
+  }
+ },
+ "423581959361658882": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 463,
+   "altezza": 955,
+   "tocca_fondo": false,
+   "byte": 322643,
+   "sorgente": "trionfo_intera f0162",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 564,
+   "altezza": 903,
+   "tocca_fondo": false,
+   "byte": 302578,
+   "sorgente": "trionfo_intera f0078",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 135,
+    "cima_px": 7,
+    "altezza_img": 903,
+    "larghezza_img": 564,
+    "cima_frazione": 0.0078,
+    "metodo": "misurato"
+   }
+  },
+  "A_storia": {
+   "larghezza": 428,
+   "altezza": 883,
+   "tocca_fondo": false,
+   "byte": 276117,
+   "sorgente": "saluto_intera f0120",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 295,
+   "altezza": 871,
+   "tocca_fondo": false,
+   "byte": 198361,
+   "sorgente": "esulta_intera f0042",
+   "approvata": false
+  }
+ },
+ "464431041915125761": {
+  "ripiego_sito": false,
+  "inquadratura": "mezza",
+  "A_post": {
+   "larghezza": 399,
+   "altezza": 828,
+   "tocca_fondo": true,
+   "byte": 362284,
+   "sorgente": "pugno_mezza f0090",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 429,
+   "altezza": 842,
+   "tocca_fondo": true,
+   "byte": 390852,
+   "sorgente": "pugno_mezza f0120",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 157,
+    "cima_px": 10,
+    "altezza_img": 842,
+    "larghezza_img": 429,
+    "cima_frazione": 0.0119,
+    "metodo": "atteso per l'inquadratura"
+   }
+  },
+  "A_storia": {
+   "larghezza": 394,
+   "altezza": 817,
+   "tocca_fondo": true,
+   "byte": 325239,
+   "sorgente": "pugno_mezza f0030",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 388,
+   "altezza": 800,
+   "tocca_fondo": true,
+   "byte": 318441,
+   "sorgente": "pugno_mezza f0060",
+   "approvata": false
+  }
+ },
+ "490141642809016320": {
+  "ripiego_sito": false,
+  "inquadratura": "mezza",
+  "A_post": {
+   "larghezza": 429,
+   "altezza": 1075,
+   "tocca_fondo": true,
+   "byte": 355763,
+   "sorgente": "esulta_mezza f0048",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 550,
+   "altezza": 794,
+   "tocca_fondo": true,
+   "byte": 327362,
+   "sorgente": "esulta_mezza f0072",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 164,
+    "cima_px": 11,
+    "altezza_img": 794,
+    "larghezza_img": 550,
+    "cima_frazione": 0.0139,
+    "metodo": "misurato"
+   }
+  },
+  "A_storia": {
+   "larghezza": 435,
+   "altezza": 805,
+   "tocca_fondo": true,
+   "byte": 339036,
+   "sorgente": "esulta_mezza f0090",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 627,
+   "altezza": 788,
+   "tocca_fondo": true,
+   "byte": 309629,
+   "sorgente": "esulta_mezza f0066",
+   "approvata": false
+  }
+ },
+ "501124581474566160": {
+  "ripiego_sito": false,
+  "inquadratura": "mezza",
+  "A_post": {
+   "larghezza": 426,
+   "altezza": 1044,
+   "tocca_fondo": true,
+   "byte": 415736,
+   "sorgente": "vittoria_mezza f0126",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 755,
+   "altezza": 762,
+   "tocca_fondo": true,
+   "byte": 342588,
+   "sorgente": "vittoria_mezza f0036",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 164,
+    "cima_px": 32,
+    "altezza_img": 762,
+    "larghezza_img": 755,
+    "cima_frazione": 0.042,
+    "metodo": "misurato"
+   }
+  },
+  "A_storia": {
+   "larghezza": 829,
+   "altezza": 1053,
+   "tocca_fondo": true,
+   "byte": 497515,
+   "sorgente": "carica_mezza f0120",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 779,
+   "altezza": 873,
+   "tocca_fondo": true,
+   "byte": 464802,
+   "sorgente": "carica_mezza f0030",
+   "approvata": false
+  }
+ },
+ "511275044794662948": {
+  "ripiego_sito": false,
+  "inquadratura": "mezza",
+  "A_post": {
+   "larghezza": 419,
+   "altezza": 799,
+   "tocca_fondo": true,
+   "byte": 366463,
+   "sorgente": "indica_mezza f0012",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 774,
+   "altezza": 711,
+   "tocca_fondo": true,
+   "byte": 338861,
+   "sorgente": "indica_mezza f0042",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 183,
+    "cima_px": 98,
+    "altezza_img": 711,
+    "larghezza_img": 774,
+    "cima_frazione": 0.1378,
+    "metodo": "misurato"
+   }
+  },
+  "A_storia": {
+   "larghezza": 714,
+   "altezza": 789,
+   "tocca_fondo": true,
+   "byte": 429457,
+   "sorgente": "saluta_mezza f0036",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 743,
+   "altezza": 717,
+   "tocca_fondo": true,
+   "byte": 344404,
+   "sorgente": "indica_mezza f0036",
+   "approvata": false
+  }
+ },
+ "535906810100449310": {
+  "ripiego_sito": false,
+  "inquadratura": "mezza",
+  "A_post": {
+   "larghezza": 658,
+   "altezza": 878,
+   "tocca_fondo": true,
+   "byte": 524117,
+   "sorgente": "saluto_mezza f0108",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 665,
+   "altezza": 883,
+   "tocca_fondo": true,
+   "byte": 540626,
+   "sorgente": "saluto_mezza f0132",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 157,
+    "cima_px": 12,
+    "altezza_img": 883,
+    "larghezza_img": 665,
+    "cima_frazione": 0.0136,
+    "metodo": "atteso per l'inquadratura"
+   }
+  },
+  "A_storia": {
+   "larghezza": 561,
+   "altezza": 891,
+   "tocca_fondo": true,
+   "byte": 538264,
+   "sorgente": "saluto_mezza f0174",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 564,
+   "altezza": 866,
+   "tocca_fondo": true,
+   "byte": 475958,
+   "sorgente": "saluto_mezza f0078",
+   "approvata": false
+  }
+ },
+ "542812817993105438": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 367,
+   "altezza": 964,
+   "tocca_fondo": false,
+   "byte": 239703,
+   "sorgente": "vittoria_intera f0140",
+   "approvata": true
+  },
+  "scuderia": {
+   "larghezza": 430,
+   "altezza": 732,
+   "tocca_fondo": false,
+   "byte": 193012,
+   "sorgente": "vittoria_intera f0030",
+   "approvata": true,
+   "casco": {
+    "larghezza_px": 110,
+    "cima_px": 8,
+    "altezza_img": 732,
+    "larghezza_img": 430,
+    "cima_frazione": 0.0109,
+    "metodo": "misurato"
+   }
+  },
+  "A_storia": {
+   "larghezza": 398,
+   "altezza": 878,
+   "tocca_fondo": false,
+   "byte": 241853,
+   "sorgente": "parla_intera f0100",
+   "approvata": true
+  },
+  "C_post": {
+   "larghezza": 399,
+   "altezza": 847,
+   "tocca_fondo": false,
+   "byte": 236121,
+   "sorgente": "parla_intera f0075",
+   "approvata": true
+  }
+ },
+ "741444389922013244": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 333,
+   "altezza": 825,
+   "tocca_fondo": false,
+   "byte": 207281,
+   "sorgente": "rally_intera f0060",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 692,
+   "altezza": 874,
+   "tocca_fondo": false,
+   "byte": 253579,
+   "sorgente": "rally_intera f0132",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 128,
+    "cima_px": 23,
+    "altezza_img": 874,
+    "larghezza_img": 692,
+    "cima_frazione": 0.0263,
+    "metodo": "misurato"
+   }
+  },
+  "A_storia": {
+   "larghezza": 339,
+   "altezza": 862,
+   "tocca_fondo": false,
+   "byte": 235542,
+   "sorgente": "rally_intera f0174",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 294,
+   "altezza": 941,
+   "tocca_fondo": false,
+   "byte": 220455,
+   "sorgente": "rally_intera f0090",
+   "approvata": false
+  }
+ },
+ "752546661502288052": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 367,
+   "altezza": 964,
+   "tocca_fondo": false,
+   "byte": 234692,
+   "sorgente": "vittoria_intera f0140",
+   "approvata": true
+  },
+  "scuderia": {
+   "larghezza": 430,
+   "altezza": 732,
+   "tocca_fondo": false,
+   "byte": 188150,
+   "sorgente": "vittoria_intera f0030",
+   "approvata": true,
+   "casco": {
+    "larghezza_px": 110,
+    "cima_px": 8,
+    "altezza_img": 732,
+    "larghezza_img": 430,
+    "cima_frazione": 0.0109,
+    "metodo": "misurato"
+   }
+  },
+  "A_storia": {
+   "larghezza": 398,
+   "altezza": 878,
+   "tocca_fondo": false,
+   "byte": 236876,
+   "sorgente": "parla_intera f0100",
+   "approvata": true
+  },
+  "C_post": {
+   "larghezza": 399,
+   "altezza": 847,
+   "tocca_fondo": false,
+   "byte": 230905,
+   "sorgente": "parla_intera f0075",
+   "approvata": true
+  }
+ },
+ "759533653218426911": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 188,
+   "altezza": 827,
+   "tocca_fondo": false,
+   "byte": 151693,
+   "sorgente": "carica_intera f0132",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 654,
+   "altezza": 763,
+   "tocca_fondo": false,
+   "byte": 246453,
+   "sorgente": "carica_intera f0084",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 111,
+    "cima_px": 116,
+    "altezza_img": 763,
+    "larghezza_img": 654,
+    "cima_frazione": 0.152,
+    "metodo": "atteso per l'inquadratura"
+   }
+  },
+  "A_storia": {
+   "larghezza": 413,
+   "altezza": 891,
+   "tocca_fondo": false,
+   "byte": 286105,
+   "sorgente": "saluta_intera f0042",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 610,
+   "altezza": 754,
+   "tocca_fondo": false,
+   "byte": 239701,
+   "sorgente": "carica_intera f0048",
+   "approvata": false
+  }
+ },
+ "768063854457389056": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 373,
+   "altezza": 838,
+   "tocca_fondo": false,
+   "byte": 267589,
+   "sorgente": "punta_intera f0054",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 413,
+   "altezza": 883,
+   "tocca_fondo": false,
+   "byte": 279630,
+   "sorgente": "punta_intera f0126",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 121,
+    "cima_px": 7,
+    "altezza_img": 883,
+    "larghezza_img": 413,
+    "cima_frazione": 0.0079,
+    "metodo": "misurato"
+   }
+  },
+  "A_storia": {
+   "larghezza": 413,
+   "altezza": 850,
+   "tocca_fondo": false,
+   "byte": 257140,
+   "sorgente": "sfida_intera f0030",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 413,
+   "altezza": 889,
+   "tocca_fondo": false,
+   "byte": 290450,
+   "sorgente": "punta_intera f0138",
+   "approvata": false
+  }
+ },
+ "798243689829892178": {
+  "ripiego_sito": false,
+  "inquadratura": "mezza",
+  "A_post": {
+   "larghezza": 341,
+   "altezza": 801,
+   "tocca_fondo": true,
+   "byte": 293698,
+   "sorgente": "mani_mezza f0048",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 444,
+   "altezza": 824,
+   "tocca_fondo": true,
+   "byte": 346125,
+   "sorgente": "mani_mezza f0090",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 193,
+    "cima_px": 8,
+    "altezza_img": 824,
+    "larghezza_img": 444,
+    "cima_frazione": 0.0097,
+    "metodo": "misurato"
+   }
+  },
+  "A_storia": {
+   "larghezza": 392,
+   "altezza": 813,
+   "tocca_fondo": true,
+   "byte": 316686,
+   "sorgente": "mani_mezza f0018",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 438,
+   "altezza": 820,
+   "tocca_fondo": true,
+   "byte": 345716,
+   "sorgente": "mani_mezza f0084",
+   "approvata": false
+  }
+ },
+ "808073130344972299": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 406,
+   "altezza": 853,
+   "tocca_fondo": false,
+   "byte": 246016,
+   "sorgente": "pollice_intera f0162",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 476,
+   "altezza": 806,
+   "tocca_fondo": false,
+   "byte": 243898,
+   "sorgente": "pollice_intera f0054",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 111,
+    "cima_px": 129,
+    "altezza_img": 806,
+    "larghezza_img": 476,
+    "cima_frazione": 0.16,
+    "metodo": "atteso per l'inquadratura"
+   }
+  },
+  "A_storia": {
+   "larghezza": 396,
+   "altezza": 728,
+   "tocca_fondo": false,
+   "byte": 203894,
+   "sorgente": "pollice_intera f0108",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 457,
+   "altezza": 751,
+   "tocca_fondo": false,
+   "byte": 218496,
+   "sorgente": "pollice_intera f0084",
+   "approvata": false
+  }
+ },
+ "829712019393347605": {
+  "ripiego_sito": true,
+  "motivo": "nessuna posa intera o mezza (solo basso)"
+ },
+ "873191351804657724": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 324,
+   "altezza": 760,
+   "tocca_fondo": false,
+   "byte": 230623,
+   "sorgente": "rally_intera f0060",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 696,
+   "altezza": 811,
+   "tocca_fondo": false,
+   "byte": 276465,
+   "sorgente": "rally_intera f0132",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 111,
+    "cima_px": 10,
+    "altezza_img": 811,
+    "larghezza_img": 696,
+    "cima_frazione": 0.0123,
+    "metodo": "misurato"
+   }
+  },
+  "A_storia": {
+   "larghezza": 304,
+   "altezza": 813,
+   "tocca_fondo": false,
+   "byte": 265900,
+   "sorgente": "rally_intera f0174",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 696,
+   "altezza": 811,
+   "tocca_fondo": false,
+   "byte": 276465,
+   "sorgente": "rally_intera f0132",
+   "approvata": false
+  }
+ },
+ "881081179946749952": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 402,
+   "altezza": 874,
+   "tocca_fondo": false,
+   "byte": 307711,
+   "sorgente": "parla_intera f0120",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 439,
+   "altezza": 904,
+   "tocca_fondo": false,
+   "byte": 324010,
+   "sorgente": "parla_intera f0144",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 111,
+    "cima_px": 8,
+    "altezza_img": 904,
+    "larghezza_img": 439,
+    "cima_frazione": 0.0088,
+    "metodo": "atteso per l'inquadratura"
+   }
+  },
+  "A_storia": {
+   "larghezza": 330,
+   "altezza": 829,
+   "tocca_fondo": false,
+   "byte": 263372,
+   "sorgente": "parla_intera f0036",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 392,
+   "altezza": 911,
+   "tocca_fondo": false,
+   "byte": 317653,
+   "sorgente": "parla_intera f0156",
+   "approvata": false
+  }
+ },
+ "906920260643475507": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 644,
+   "altezza": 815,
+   "tocca_fondo": false,
+   "byte": 286404,
+   "sorgente": "indica_intera f0048",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 551,
+   "altezza": 854,
+   "tocca_fondo": false,
+   "byte": 296651,
+   "sorgente": "indica_intera f0072",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 134,
+    "cima_px": 98,
+    "altezza_img": 854,
+    "larghezza_img": 551,
+    "cima_frazione": 0.1148,
+    "metodo": "misurato"
+   }
+  },
+  "A_storia": {
+   "larghezza": 314,
+   "altezza": 897,
+   "tocca_fondo": false,
+   "byte": 288767,
+   "sorgente": "indica_intera f0096",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 404,
+   "altezza": 821,
+   "tocca_fondo": false,
+   "byte": 270029,
+   "sorgente": "indica_intera f0024",
+   "approvata": false
+  }
+ },
+ "974653833445781574": {
+  "ripiego_sito": false,
+  "inquadratura": "intera",
+  "A_post": {
+   "larghezza": 411,
+   "altezza": 893,
+   "tocca_fondo": false,
+   "byte": 289874,
+   "sorgente": "saluta_intera f0048",
+   "approvata": false
+  },
+  "scuderia": {
+   "larghezza": 390,
+   "altezza": 954,
+   "tocca_fondo": false,
+   "byte": 321280,
+   "sorgente": "saluta_intera f0162",
+   "approvata": false,
+   "casco": {
+    "larghezza_px": 134,
+    "cima_px": 12,
+    "altezza_img": 954,
+    "larghezza_img": 390,
+    "cima_frazione": 0.0126,
+    "metodo": "misurato"
+   }
+  },
+  "A_storia": {
+   "larghezza": 360,
+   "altezza": 877,
+   "tocca_fondo": false,
+   "byte": 260839,
+   "sorgente": "saluto_intera f0114",
+   "approvata": false
+  },
+  "C_post": {
+   "larghezza": 362,
+   "altezza": 919,
+   "tocca_fondo": false,
+   "byte": 295879,
+   "sorgente": "saluta_intera f0072",
+   "approvata": false
+  }
+ }
+}

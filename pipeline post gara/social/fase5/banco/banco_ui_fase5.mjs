@@ -45,7 +45,7 @@ function q(table){
 export function createClient(){
   return {
     auth:{getSession:async()=>({data:{session:{user:{id:"u1"},access_token:"x"}}}),onAuthStateChange(){return {data:{subscription:{unsubscribe(){}}}}},signOut:async()=>({})},
-    from:q, rpc:async(nome,arg)=>{ store.rpc.push({nome,arg});
+    from:q, rpc:async(nome,arg)=>{ if(nome==="pannello_oggi") return {data:{prossimi:[],dg:[],gare_senza_post:[],social:{ultimi:[]},caschi:{}},error:null}; store.rpc.push({nome,arg});
       if(nome==="social_impostazioni"){ const h=String(arg.p_hashtag).trim().replace(/\s+/g," "); if(h.split(" ").some(t=>!/^#/.test(t))) return {data:null,error:{message:"hashtag non valido"}};
         store.cfg.find(x=>x.chiave==="social_hashtag").valore=h; store.cfg.find(x=>x.chiave==="social_firma").valore=String(arg.p_firma).trim(); return {data:{hashtag:h,firma:String(arg.p_firma).trim(),hashtag_n:h.split(" ").length},error:null}; } const p=store.post.find(x=>x.id===arg?.p_id); if(nome==="social_annulla"&&p){p.stato="annullato";p.annullato_da_email="fede@dhn.it";} if(nome==="social_sposta"&&p){p.programmato_per=arg.p_quando;} return {data:p||null,error:null}; }, channel(){const c={on(){return c},subscribe(){return c}};return c}, removeChannel(){},
     storage:{from(){return {getPublicUrl:()=>({data:{publicUrl:""}}),upload:async()=>({})}}},
@@ -67,7 +67,7 @@ export function createClient(){
   };
 }`;
 
-const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" });
+const b = await chromium.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium" });
 let ok = 0, no = 0;
 const prova = (nome, cond, info) => { if (cond) { ok++; console.log("  ok  " + nome); } else { no++; console.log("  NO  " + nome + (info !== undefined ? " → " + JSON.stringify(info) : "")); } };
 
@@ -82,6 +82,10 @@ async function pagina(viewport, o = {}) {
   await ctx.route("**/*", async (r) => {
     const u = new URL(r.request().url());
     if (u.host === "dhn.test" && u.pathname === "/admin.html") return r.fulfill({ body: HTML, headers: { "content-type": "text/html; charset=utf-8", "content-security-policy": CSP } });
+    /* P2b (04/10): il pannello ora parte dalla home Oggi, che chiede rpc pannello_oggi: il finto risponde vuoto (non entra nei conteggi rpc del Social). */
+    /* P2a (04/10): i file accanto ad admin.html (admin/comune.js, admin/moduli/*.js) dalla cartella del sito */
+    if (u.host === "dhn.test") { const __f = (process.env.SITO || (process.env.ADMIN || "/mnt/user-data/uploads/RJDHN/sito/admin.html").replace(/[^/]*$/, "")) + decodeURIComponent(u.pathname).replace(/^\//, "");
+      try { return r.fulfill({ body: readFileSync(__f.split("?")[0]), headers: { "content-type": __f.endsWith(".js") ? "text/javascript" : __f.endsWith(".png") ? "image/png" : "application/octet-stream" } }); } catch { return r.fulfill({ status: 204, body: "" }); } }
     if (u.host === "cdn.jsdelivr.net" && u.pathname.includes("supabase-js")) return r.fulfill({ body: FAKE_SB, headers: { "content-type": "text/javascript", "access-control-allow-origin": "*" } });
     if (u.host === "fedecacciaf1.github.io") {
       const h = { "access-control-allow-origin": "*" };
@@ -97,6 +101,8 @@ async function pagina(viewport, o = {}) {
   await pg.goto("https://dhn.test/admin.html");
   await pg.waitForSelector('[data-mod="social"]', { timeout: 15000 });
   await pg.click('[data-mod="social"]');
+  /* C1 (04/10): la scheda Social si apre sul Calendario; i banchi di prima lavorano sulla Libreria */
+  await pg.waitForSelector('[data-vista="grafiche"]', { timeout: 10000 }); await pg.click('[data-vista="grafiche"]');
   await pg.waitForSelector(".soc-th", { timeout: 10000 });
   return { ctx, pg, esterne, dialoghi };
 }
@@ -120,7 +126,7 @@ const HASH = "#DHNChampionship #F125 #simracing", FIRMA = "DHN Championship · S
   prova("didascalia = testo della resa + firma + hashtag di config (quelli vecchi della resa tolti)",
     cap === `DRIVER STANDINGS — GP Belgio · Round 2\nROOKIE\n\n${FIRMA}\n\n${HASH}`, cap);
   await pg.click("#socX"); await pg.click('.soc-th[data-i="0"]'); await pg.waitForSelector("#socCap"); await pg.click("#socX");
-  await pg.click('[data-vista="coda"]'); await pg.waitForSelector("#socCoda"); await pg.click('[data-vista="grafiche"]'); await pg.waitForSelector(".soc-th");
+  await pg.click('[data-vista="coda"]'); await pg.click('[data-modo="lista"]'); await pg.waitForSelector("#socCoda"); await pg.click('[data-vista="grafiche"]'); await pg.waitForSelector(".soc-th");
   const st = await S(pg);
   prova("aprire la scheda, due dettagli, Coda e ritorno: config social letta UNA volta (l'altra lettura di config è quella del login, di prima)",
     st.chiamate.filter((t) => /^config:.*social_hashtag/.test(t)).length === 1, st.chiamate);
@@ -206,7 +212,7 @@ const HASH = "#DHNChampionship #F125 #simracing", FIRMA = "DHN Championship · S
   await pg.screenshot({ path: "shot5/PC_4_piano_fatto.png" });
   prova("nessuna richiesta in più dopo la fine", (await S(pg)).invoke.filter((x) => x.body.azione === "pubblica").length === nPrima);
   await pg.click("#socX");
-  await pg.click('[data-vista="coda"]'); await pg.waitForSelector(".soc-card");
+  await pg.click('[data-vista="coda"]'); await pg.click('[data-modo="lista"]'); await pg.waitForSelector(".soc-card");
   prova("in Coda la storia ha il bollino «STORIA · 24 h» e la miniatura da storie/min/", await pg.isVisible(".soc-storia-chip") && (await pg.$$eval(".soc-cimg img.st", (xs) => xs.map((x) => x.getAttribute("src")))).some((s) => /\/storie\/min\/02-winner\.jpg/.test(s)));
   await pg.screenshot({ path: "shot5/PC_5_coda_storie.png" });
   prova("piano: nessun errore di pagina né CSP", esterne.length === 0, esterne);

@@ -1,0 +1,153 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>DHN — CAMPIONE (C · il battito)</title>
+<!-- DIREZIONE C — «IL BATTITO DELLA STAGIONE», giro 2 (la seconda da mostrare). L'elemento firma e' la linea ECG del
+     marchio fatta coi DATI: un battito per GP, alto quanto i punti presi in quel GP, PROPORZIONALE DA ZERO (la linea e'
+     lo zero: 31 punti = il doppio di 15,5), cosi' la differenza fra un GP e l'altro si vede. I punti per GP sono le
+     differenze dei cumulati per round (misurati i cumulati, dedotte le differenze).
+     Giro 2 (critica Fable): il momento del titolo (dopo la R10) e' un MOMENTO: una verticale d'oro con la scritta sopra,
+     non un battito colorato; i GP ancora da correre non si disegnano (un post da campione non ha caselle vuote); tutte le
+     scritte >= 30 px; la colonna dei numeri allineata a sinistra. Niente etichette arancio inclinate.
+     ?dati=campione_xawior_elite_s2   ?formato=post|storia -->
+<link rel="stylesheet" href="campione.css">
+<style>
+  .testa { position: absolute; z-index: 6; left: 48px; right: 48px; height: 56px; display: flex; align-items: center; gap: 22px; }
+  .testa img.m { height: 46px; width: auto; }
+  .testa .filo { flex: 1; height: 3px; background: linear-gradient(90deg, var(--acc), color-mix(in srgb, var(--acc) 8%, transparent)); border-radius: 2px; }
+  .testa img.cat { height: 40px; width: auto; }
+  .scheda { position: absolute; z-index: 6; left: 48px; width: 600px; }
+  .nomone { white-space: nowrap; font-family: var(--f-cond); font-weight: 900; line-height: .84; text-transform: uppercase; letter-spacing: -.01em; }
+  .nomone span { display: inline-block; filter: drop-shadow(0 14px 28px rgba(0,0,0,.7)); }
+  .metallo { background: linear-gradient(172deg, #ffffff 0%, #f6f4ee 30%, #c9c6bd 48%, #f2f0ea 60%, #b9b6ad 76%, #ffffff 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .camp { margin-top: 12px; white-space: nowrap; font-family: var(--f-cond); font-weight: 900; line-height: .9; letter-spacing: .02em; }
+  .camp span { display: inline-block; padding-top: .2em; margin-top: -.2em;
+    filter: drop-shadow(0 1px 0 #c9921c) drop-shadow(0 1px 0 #ad7812) drop-shadow(0 1px 0 #8f600b) drop-shadow(0 1px 0 #734b06)
+            drop-shadow(0 2px 0 #4b3103) drop-shadow(0 12px 18px rgba(0,0,0,.7)); }
+  .sotto { margin-top: 18px; font-size: 32px; letter-spacing: .14em; font-weight: 700; color: var(--dim); }
+  .sotto b { color: var(--txt); }
+  .numeri { margin-top: 30px; display: grid; grid-template-columns: 150px 1fr; column-gap: 18px; row-gap: 4px; align-items: baseline; }
+  .numeri .v { font-family: var(--f-num); font-weight: 700; font-size: 72px; line-height: 1; color: #fff; text-align: left;
+    font-variant-numeric: tabular-nums; }
+  .numeri .e { font-family: var(--f-cond); font-weight: 800; font-size: 32px; letter-spacing: .16em; color: color-mix(in srgb, var(--squadra) 60%, #fff); }
+  .numeri .riga-sep { grid-column: 1 / -1; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,.22), transparent); }
+  svg.stagione { position: absolute; z-index: 6; left: 0; top: 0; overflow: visible; }
+  .lab { position: absolute; z-index: 6; white-space: nowrap; transform: translateX(-50%); text-align: center; line-height: 1; }
+  .lab.r { font-family: var(--f-num); font-weight: 600; font-size: 30px; color: #8d8d94; }
+  .lab.p { font-family: var(--f-num); font-weight: 700; font-size: 32px; color: #fff; }
+  /* Fede 26/11: sopra il battito la POSIZIONE, P1 oro, P2 argento, P3 bronzo */
+  .lab.p.pos1 { color: #f4c430; text-shadow: 0 0 14px rgba(244,196,48,.45); } .lab.p.pos2 { color: #dfe4e8; } .lab.p.pos3 { color: #d48b4e; }
+  .lab.p.rit { color: var(--dim); }
+  .lab.titolo { font-family: var(--f-cond); font-weight: 900; font-size: 34px; letter-spacing: .2em; color: var(--oro); transform: none;
+    text-shadow: 0 0 18px rgba(244,196,48,.45); }
+  .piede { position: absolute; z-index: 6; left: 48px; right: 48px; text-align: center; color: var(--dim); font-size: 30px; letter-spacing: .14em; font-weight: 600; }
+  .piede span { display: inline-block; }
+</style>
+<body>
+<div class="tela" id="tela">
+  <div class="fondo" style="background:
+    radial-gradient(48% 40% at 74% 30%, color-mix(in srgb, var(--squadra) 50%, transparent), transparent 72%),
+    radial-gradient(70% 50% at 70% 28%, color-mix(in srgb, var(--squadra) 16%, transparent), transparent 80%),
+    linear-gradient(180deg, #06090a 0%, #040505 100%);"></div>
+  <div class="strisce"></div>
+  <div class="buio-basso" id="buio"></div>
+  <div class="testa" id="testa"><img class="m" id="marchio" alt=""><div class="filo"></div><img class="cat" id="cat" alt=""></div>
+  <div class="scheda" id="scheda">
+    <div class="nomone t" id="nome"><span class="metallo"></span></div>
+    <div class="camp t" id="camp"><span class="oro">CAMPIONE</span></div>
+    <div class="sotto spaziata t" id="sotto"><span></span></div>
+    <div class="numeri" id="numeri"></div>
+  </div>
+  <div class="grana"></div>
+</div>
+<script src="campione.js"></script>
+<script>
+(async function () {
+  var C = CAMP, tela = document.getElementById("tela");
+  var storia = C.param("formato", "post") === "storia";
+  if (storia) tela.classList.add("storia");
+  try {
+    var d = await C.dati("campione_xawior_elite_s2");
+    var nome = d.nome_grafica || d.nome;
+    if (!nome) throw new Error("dati senza nome del campione");
+    tela.classList.add("cat-" + (d.categoria || "elite"));
+    tela.style.setProperty("--squadra", d.colore || "#5b6e84");
+    var H = storia ? 1920 : 1350;
+    var L = storia ? { testa: 270, scheda: 360, eroe: { cx: 800, top: 300, alto: 880 }, base: 1500, maxPicco: 330, buio: 1060, piede: 1610 }
+                   : { testa: 44, scheda: 130, eroe: { cx: 812, top: 96, alto: 740 }, base: 1200, maxPicco: 300, buio: 700, piede: 1290 };
+    document.getElementById("testa").style.top = L.testa + "px";
+    document.getElementById("buio").style.top = L.buio + "px";
+    document.getElementById("scheda").style.top = L.scheda + "px";
+    document.getElementById("marchio").src = "campione/marchio_dhn_bianco.png";
+    var cl = d.categoria === "rookie" ? "ROOKIE" : "ELITE";
+    document.getElementById("cat").src = C.CATEG + cl + ".svg";
+
+    document.querySelector("#nome span").textContent = String(nome).toUpperCase();
+    var catTesto = d.categoria === "rookie" ? "ROOKIE" : "ÉLITE";
+    document.querySelector("#sotto span").innerHTML = "<b>" + catTesto + "</b>" + (d.stagione ? "  ·  STAGIONE " + d.stagione : "");
+    /* i numeri: solo quelli che ci sono davvero (mai uno 0), allineati a sinistra in una colonna larga uguale */
+    var n = d.numeri || {}, voci = [["punti", "PUNTI"], ["vittorie", "VITTORIE"], ["podi", "PODI"], ["pole", "POLE"]], h = "";
+    voci.forEach(function (v) {
+      if (!C.ce(n[v[0]])) return;
+      var et = n[v[0]] === 1 ? ({ vittorie: "VITTORIA", podi: "PODIO" }[v[0]] || v[1]) : v[1];
+      if (h) h += '<i class="riga-sep"></i>';
+      h += '<b class="v t">' + n[v[0]] + '</b><span class="e t">' + et + '</span>';
+    });
+    document.getElementById("numeri").innerHTML = h;
+
+    await C.fontPronti();
+    C.entra(document.getElementById("nome"), 600, 220);
+    C.entra(document.getElementById("camp"), 600, 116);
+    C.entra(document.getElementById("sotto"), 600, 32, 30);
+
+    /* Fede 26/11: in ogni post una posa diversa -> la posa della C, se no l'eroe */
+    var posaC = d.figure && ((d.figure.pose && d.figure.pose[storia ? "C_storia" : "C_post"]) || d.figure.eroe);
+    if (posaC)
+      await C.figura(tela, { src: posaC, nome: "eroe " + posaC.split("/").pop(), cx: L.eroe.cx, top: L.eroe.top,
+        alto: L.eroe.alto, taglio: L.eroe.top + L.eroe.alto, classi: "fig-luce", z: 3, maschera: { tipo: "basso", da: .55, a: .95 } });
+    else C.avviso("nessuna figura resa per " + nome + ": la scheda regge, ma va detto (niente disegni al suo posto)");
+
+    /* ── il battito della stagione: un battito per GP CORSO ── */
+    var cum = d.punti_per_round_cumulati || {}, deciso = d.deciso_dopo_round;
+    var rr = Object.keys(cum).map(Number).sort(function (a, b) { return a - b; });
+    if (rr.length < 2) throw new Error("servono i punti cumulati per round per disegnare il battito");
+    var nr = rr[rr.length - 1];                        /* solo i GP corsi: quelli da correre non si disegnano */
+    /* Fede 26/11: la posizione d'arrivo della gara di ogni GP (da risultato, tipo_sessione gara, nella sua categoria); l'altezza del
+       picco va con la posizione: P1 il piu' alto, P20 quasi piatto. Un GP senza posizione non si disegna e lo si dice. */
+    var pos = d.posizioni_gara || {};
+    if (!Object.keys(pos).length) throw new Error("mancano le posizioni d'arrivo per GP (posizioni_gara)");
+    var x0 = 48, x1 = 1032, passo = (x1 - x0) / nr, base = L.base, path = "M0 " + base, labs = "", xTitolo = null;
+    for (var g = 1; g <= nr; g++) {
+      var cx = x0 + passo * (g - 0.5), q = pos[g], rit = q === "RIT", pn = rit ? 20 : Number(q);
+      if (q == null) C.avviso("manca la posizione della R" + g);
+      var alto = q == null ? 0 : Math.max(.06, (21 - Math.min(20, pn)) / 20) * L.maxPicco;
+      if (alto > 0) path += " L" + (cx - 30) + " " + base + " L" + (cx - 21) + " " + (base + 10) + " L" + (cx - 7) + " " + (base - alto) +
+                            " L" + (cx + 7) + " " + (base + 22) + " L" + (cx + 16) + " " + base;
+      if (q != null) labs += '<div class="lab p t ' + (rit ? "rit" : pn <= 3 ? "pos" + pn : "") + '" style="left:' + (cx - 7) + 'px;top:' + (base - alto - 42) + 'px">' + (rit ? "RIT" : "P" + pn) + '</div>';
+      labs += '<div class="lab r t" style="left:' + cx + 'px;top:' + (base + 36) + 'px">R' + g + '</div>';
+      if (deciso && g === deciso) xTitolo = cx + passo / 2;   /* il momento: FRA la R10 e la R11 (il titolo e' deciso DOPO la R10) */
+    }
+    path += " L1080 " + base;
+    var sopra = base - L.maxPicco - 80;                   /* la cima della verticale: sopra il picco piu' alto e la sua cifra */
+    var svg = '<svg class="stagione" width="1080" height="' + H + '" viewBox="0 0 1080 ' + H + '">' +
+      '<defs><linearGradient id="gr" x1="0" x2="1" y1="0" y2="0"><stop offset="0" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:var(--acc2)"/></linearGradient>' +
+      '<linearGradient id="vo" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + sopra + '" y2="' + (base + 30) + '"><stop offset="0" stop-color="#f4c430" stop-opacity="0"/><stop offset=".25" stop-color="#f4c430"/><stop offset="1" stop-color="#f4c430"/></linearGradient>' +
+      '<filter id="al" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>' +
+      (xTitolo ? '<line x1="' + xTitolo + '" x2="' + xTitolo + '" y1="' + sopra + '" y2="' + (base + 30) + '" stroke="url(#vo)" stroke-width="3"/>' +
+                 /* ⚠ niente filter su una linea verticale: il suo riquadro e' largo 0 e il filtro (in frazioni del riquadro) la
+                    cancella (visto al primo scatto del giro 2). Il bagliore e' una seconda linea larga e trasparente. */
+                 '<line x1="' + xTitolo + '" x2="' + xTitolo + '" y1="' + sopra + '" y2="' + (base + 30) + '" stroke="url(#vo)" stroke-width="12" opacity=".22"/>' +
+                 '<circle cx="' + xTitolo + '" cy="' + base + '" r="9" fill="#f4c430" stroke="#0b0b0f" stroke-width="2.5"/>' : '') +
+      '<path d="' + path + '" fill="none" stroke="url(#gr)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" filter="url(#al)"/>' +
+      '</svg>';
+    tela.insertAdjacentHTML("beforeend", svg + labs);
+    if (xTitolo) {
+      tela.insertAdjacentHTML("beforeend", '<div class="lab titolo t" id="labTit">TITOLO</div>');
+      var lt = document.getElementById("labTit");
+      lt.style.top = (sopra - 44) + "px";
+      lt.style.left = Math.min(1032 - lt.offsetWidth, xTitolo - lt.offsetWidth / 2) + "px";
+    }
+    await C.chiudi(tela);
+  } catch (e) { C.errore(e); }
+})();
+</script>

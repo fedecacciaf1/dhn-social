@@ -55,7 +55,7 @@ function q(table){
 export function createClient(){
   return {
     auth:{getSession:async()=>({data:{session:{user:{id:"u1"},access_token:"x"}}}),onAuthStateChange(){return {data:{subscription:{unsubscribe(){}}}}},signOut:async()=>({})},
-    from:q, rpc:async(nome,arg)=>{ store.rpc.push({nome,arg});
+    from:q, rpc:async(nome,arg)=>{ if(nome==="pannello_oggi") return {data:{prossimi:[],dg:[],gare_senza_post:[],social:{ultimi:[]},caschi:{}},error:null}; store.rpc.push({nome,arg});
       if(nome==="social_impostazioni"){ const h=String(arg.p_hashtag).trim().replace(/\s+/g," "); if(h.split(" ").some(t=>!/^#/.test(t))) return {data:null,error:{message:"hashtag non valido"}};
         store.cfg.find(x=>x.chiave==="social_hashtag").valore=h; store.cfg.find(x=>x.chiave==="social_firma").valore=String(arg.p_firma).trim(); return {data:{hashtag:h,firma:String(arg.p_firma).trim(),hashtag_n:h.split(" ").length},error:null}; } const p=store.post.find(x=>x.id===arg?.p_id); if(nome==="social_annulla"&&p){p.stato="annullato";p.annullato_da_email="fede@dhn.it";} if(nome==="social_sposta"&&p){p.programmato_per=arg.p_quando;} return {data:p||null,error:null}; }, channel(){const c={on(){return c},subscribe(){return c}};return c}, removeChannel(){},
     storage:{from(){return {getPublicUrl:()=>({data:{publicUrl:""}}),upload:async()=>({})}}},
@@ -88,6 +88,10 @@ async function pagina(viewport, o = {}) {
   await ctx.route("**/*", async (r) => {
     const u = new URL(r.request().url());
     if (u.host === "dhn.test" && u.pathname === "/admin.html") return r.fulfill({ body: HTML, headers: { "content-type": "text/html; charset=utf-8", "content-security-policy": CSP } });
+    /* P2b (04/10): il pannello ora parte dalla home Oggi, che chiede rpc pannello_oggi: il finto risponde vuoto (non entra nei conteggi rpc del Social). */
+    /* P2a (04/10): i file accanto ad admin.html (admin/comune.js, admin/moduli/*.js) dalla cartella del sito */
+    if (u.host === "dhn.test") { const __f = (process.env.SITO || (process.env.ADMIN || "/mnt/user-data/uploads/RJDHN/sito/admin.html").replace(/[^/]*$/, "")) + decodeURIComponent(u.pathname).replace(/^\//, "");
+      try { return r.fulfill({ body: readFileSync(__f.split("?")[0]), headers: { "content-type": __f.endsWith(".js") ? "text/javascript" : __f.endsWith(".png") ? "image/png" : "application/octet-stream" } }); } catch { return r.fulfill({ status: 204, body: "" }); } }
     if (u.host === "cdn.jsdelivr.net" && u.pathname.includes("supabase-js")) return r.fulfill({ body: FAKE_SB, headers: { "content-type": "text/javascript", "access-control-allow-origin": "*" } });
     if (u.host === "fedecacciaf1.github.io") {
       const h = { "access-control-allow-origin": "*" };
@@ -104,6 +108,8 @@ async function pagina(viewport, o = {}) {
   await pg.goto("https://dhn.test/admin.html");
   await pg.waitForSelector('[data-mod="social"]', { timeout: 15000 });
   await pg.click('[data-mod="social"]');
+  /* C1 (04/10): la scheda Social si apre sul Calendario; i banchi di prima lavorano sulla Libreria */
+  await pg.waitForSelector('[data-vista="grafiche"]', { timeout: 10000 }); await pg.click('[data-vista="grafiche"]');
   await pg.waitForSelector(".soc-th", { timeout: 10000 });
   return { ctx, pg, esterne, dialoghi };
 }
@@ -146,7 +152,7 @@ const prova = (nome, cond, info) => { if (cond) { ok++; console.log("  ok  " + n
   const inv = (await S(pg)).invoke.filter((x) => x.body.azione === "pubblica").map((x) => x.body);
   prova("«Pubblica» manda gara_id 223 e 05-pole.jpg con la versione del manifesto", inv.length === 1 && inv[0].gara_id === 223 && inv[0].file === "05-pole.jpg" && inv[0].versione === MANQ.generato, inv);
   await pg.click("#socX");
-  await pg.click('[data-vista="coda"]'); await pg.waitForSelector(".soc-card");
+  await pg.click('[data-vista="coda"]'); await pg.click('[data-modo="lista"]'); await pg.waitForSelector(".soc-card");
   const card = (await pg.$$eval(".soc-card .soc-ct", (xs) => xs.map((x) => x.textContent.replace(/\s+/g, " ")))).join(" | ");
   prova("in Coda il post programmato dice «ROOKIE · Austria R3 · Qualifica — 06»", /ROOKIE · Austria R3 · Qualifica — 06/.test(card), card);
   await pg.screenshot({ path: "shotq1/PC_3_coda.png" });

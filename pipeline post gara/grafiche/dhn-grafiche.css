@@ -739,3 +739,50 @@ body.dhn-palco[data-zoom] .tela { transform: scale(var(--zoom, 1)); }
 .premio .misura small { display: block; font-family: var(--dhn-testo); font-size: 12px;
   letter-spacing: .2em; color: var(--dhn-dim); font-weight: 600; }
 .premio.viola { background: linear-gradient(90deg, var(--dhn-fl) 0%, #2a1440 46%, #14141b 100%); }
+
+/* ═══════════════ A-10 — LOGO PIU' GRANDE + CATEGORIA ELITE/ROOKIE (11/10/2026) ═══
+   Scelte di Cava: variante «A» su tutto, logo +200%, marchio della categoria
+   «molto piu' vicino ai PNG ma fatto in codice», ROOKIE nel viola scuro del
+   PNG (#9A22C4) ma che si legga.
+   - Il marchio DHN della testata: logo visibile 24 -> 73 px (+200%: «deve
+     essere abbastanza evidente», +40/+50/+80 troppo piccoli). Vedi sotto.
+   - La categoria: `PEZZI.mettiCategoria()` scrive
+       <span class="dhn-cat elite|rookie in-testata|al-titolo"><img ...svg></span>
+     L'SVG e' ricalcato dai PNG; qui si decide solo l'altezza (font-size) e
+     il contrasto sul fondo. ═══════════════════════════════════════════════ */
+/* ⚠ IL PNG DEL MARCHIO E' PER META' VUOTO: il disegno occupa solo il 45%
+   dell'altezza (righe 292-693 su 891, misurate con alpha > 25) e lascia
+   bordo trasparente intorno. A 54 px il logo VISIBILE era alto 24 px: per
+   questo +40/+50% «sul file» sembravano ancora piccoli. Qui il riquadro si
+   stringe sul disegno (object-fit: cover + object-position) e la misura e'
+   quella del LOGO CHE SI VEDE: --logo-v. Box = --logo-v / 0,9, larghezza
+   2,424 volte l'altezza (aspetto del disegno). Il margine negativo tiene la
+   testata alta come prima finche' il logo ci sta; oltre, si allunga. */
+/* +200%: 24 -> 73 px visibili, scelta di Cava («ancora piu' grande»). E' il
+   massimo che sta su TUTTE senza spostare niente: a +250/+300 il logo tocca
+   l'etichetta sotto in 11, 14, 17, 18 (testata in position:absolute). */
+.tela { --logo-v: 73px; }
+.testata .marchio {
+  --logo-h: calc(var(--logo-v) / .9);
+  height: var(--logo-h); width: calc(var(--logo-h) * 2.424);
+  object-fit: cover; object-position: 50% 60.5%;
+  /* sale nello spazio libero sopra (fino a 26 px) e scende al massimo di
+     6 px: se e' piu' grande, la testata si allunga invece di toccare
+     l'etichetta sotto (RISULTATO, CLASSIFICA, ...) */
+  margin: max(-26px, calc((54px - var(--logo-h)) / 2)) 0 max(-6px, calc((54px - var(--logo-h)) / 2));
+}
+
+.dhn-cat { display: inline-flex; align-items: center; flex: 0 0 auto; line-height: 0; font-size: 46px; }
+.dhn-cat img { height: 1em; width: auto; display: block; }
+.dhn-cat.elite img { filter: drop-shadow(0 .03em .06em rgba(0,0,0,.5)); }
+/* il viola scuro sul blu, sul verde e sul viola della 13 sparirebbe: il filo
+   di viola chiaro e' dentro l'SVG (stroke, ~1 px a ogni misura); qui solo
+   un alone viola morbido e l'ombra. ⚠ Niente filo fatto con drop-shadow
+   chiare: mescolate al fondo verde/blu uscivano grigio-verdi (visto da Cava). */
+.dhn-cat.rookie img {
+  filter: drop-shadow(0 0 .08em rgba(154,34,196,.55)) drop-shadow(0 .03em .07em rgba(0,0,0,.6));
+}
+
+/* in testata: a destra, al posto di «DHN CHAMPIONSHIP» (il marchio a sinistra la dice gia') */
+.testata.con-cat .campionato { display: none; }
+.dhn-cat.in-testata { font-size: 40px; }

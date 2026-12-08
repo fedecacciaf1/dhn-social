@@ -38,7 +38,7 @@ function q(table){
 export function createClient(){
   return {
     auth:{getSession:async()=>({data:{session:{user:{id:"u1"},access_token:"x"}}}),onAuthStateChange(){return {data:{subscription:{unsubscribe(){}}}}},signOut:async()=>({})},
-    from:q, rpc:async()=>({data:null,error:null}), channel(){const c={on(){return c},subscribe(){return c}};return c}, removeChannel(){},
+    from:q, rpc:async(n)=>({data:n==="pannello_oggi"?{prossimi:[],dg:[],gare_senza_post:[],social:{ultimi:[]},caschi:{}}:null,error:null}), channel(){const c={on(){return c},subscribe(){return c}};return c}, removeChannel(){},
     storage:{from(){return {getPublicUrl:()=>({data:{publicUrl:""}}),upload:async()=>({})}}},
     functions:{async invoke(nome,{body}){
       store.invoke.push({nome,body:JSON.parse(JSON.stringify(body))});
@@ -56,7 +56,7 @@ export function createClient(){
   };
 }`;
 
-const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" });
+const b = await chromium.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium" });
 let ok = 0, no = 0;
 const prova = (nome, cond, info) => { if (cond) { ok++; console.log("  ok  " + nome); } else { no++; console.log("  NO  " + nome + (info !== undefined ? " → " + JSON.stringify(info) : "")); } };
 
@@ -69,6 +69,10 @@ async function pagina(viewport) {
   await ctx.route("**/*", async (r) => {
     const u = new URL(r.request().url());
     if (u.host === "dhn.test" && u.pathname === "/admin.html") return r.fulfill({ body: HTML, headers: { "content-type": "text/html; charset=utf-8", "content-security-policy": CSP } });
+    /* P2b (04/10): il pannello ora parte dalla home Oggi, che chiede rpc pannello_oggi: il finto risponde vuoto (non entra nei conteggi rpc del Social). */
+    /* P2a (04/10): i file accanto ad admin.html (admin/comune.js, admin/moduli/*.js) dalla cartella del sito */
+    if (u.host === "dhn.test") { const __f = (process.env.SITO || (process.env.ADMIN || "/mnt/user-data/uploads/RJDHN/sito/admin.html").replace(/[^/]*$/, "")) + decodeURIComponent(u.pathname).replace(/^\//, "");
+      try { return r.fulfill({ body: readFileSync(__f.split("?")[0]), headers: { "content-type": __f.endsWith(".js") ? "text/javascript" : __f.endsWith(".png") ? "image/png" : "application/octet-stream" } }); } catch { return r.fulfill({ status: 204, body: "" }); } }
     if (u.host === "cdn.jsdelivr.net" && u.pathname.includes("supabase-js")) return r.fulfill({ body: FAKE_SB, headers: { "content-type": "text/javascript", "access-control-allow-origin": "*" } });
     if (u.host === "fedecacciaf1.github.io") {
       const h = { "access-control-allow-origin": "*" };
@@ -84,6 +88,8 @@ async function pagina(viewport) {
   await pg.goto("https://dhn.test/admin.html");
   await pg.waitForSelector('[data-mod="social"]', { timeout: 15000 });
   await pg.click('[data-mod="social"]');
+  /* C1 (04/10): la scheda Social si apre sul Calendario; i banchi di prima lavorano sulla Libreria */
+  await pg.waitForSelector('[data-vista="grafiche"]', { timeout: 10000 }); await pg.click('[data-vista="grafiche"]');
   await pg.waitForSelector(".soc-th", { timeout: 10000 });
   return { ctx, pg, esterne, dialoghi };
 }
@@ -92,7 +98,8 @@ const S = (pg) => pg.evaluate(() => window.__store);
 /* ---------------- PC ---------------- */
 {
   const { ctx, pg, esterne, dialoghi } = await pagina({ width: 1400, height: 900 });
-  prova("scheda aperta: post_social letto UNA volta per la gara, zero Supabase vero", (await S(pg)).chiamate.filter((t) => t === "post_social").length === 1 && !esterne.some((e) => e.includes("SUPABASE VERO")), await S(pg));
+  /* C1: la scheda si apre sul Calendario, che legge la Coda (1) prima che la pagina passi alla Libreria; la gara ne legge UNA (1) */
+  prova("scheda aperta: post_social letto UNA volta per la gara (più UNA della Coda del Calendario), zero Supabase vero", (await S(pg)).chiamate.filter((t) => t === "post_social").length === 2 && !esterne.some((e) => e.includes("SUPABASE VERO")), await S(pg));
   await pg.click('.soc-th[data-i="1"]');
   await pg.waitForFunction(() => document.getElementById("socAcc")?.textContent.includes("dhn_prova"));
   prova("il dettaglio dice DOVE va: @dhn_prova e la Pagina", (await pg.textContent("#socAcc")).includes("@dhn_prova") && (await pg.textContent("#socAcc")).includes("DHN Prova"));

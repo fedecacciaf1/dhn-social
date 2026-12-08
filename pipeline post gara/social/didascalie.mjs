@@ -222,26 +222,52 @@ export function componiDidascalieQualifica(dati) {
   const out = {};
   const met = (k, corpo) => { if (corpo) out[k] = `${corpo}\n\n${CODA}`; };
   const [p1, p2] = righe;
+  /* Q1-bis (06/10/2026): la SPRINT SHOOTOUT usa le stesse quattro, con
+     «SPRINT» nei titoli. Senza `dati.sprint` il testo e' quello di Q1. */
+  const SP = dati.sprint ? " SPRINT" : "";
 
   /* 05 · pole ------------------------------------------------------------- */
   if (p1 && !eSegnaposto(nome(p1))) {
     const a = msGiro(p1.best_str), b = p2 ? msGiro(p2.best_str) : null;
     const gap = a != null && b != null && b >= a && !eSegnaposto(nome(p2))
       ? `, ${((b - a) / 1000).toFixed(3)} s davanti a ${nome(p2)}` : "";
-    met("05-pole", `${EMOJI.pole} POLE — ${testa(s)}\n`
+    met("05-pole", `${EMOJI.pole} POLE${SP} — ${testa(s)}\n`
       + `${conTeam(p1)}${p1.best_str ? ` in ${p1.best_str}` : ""}${gap}.`);
   }
   /* 06 · prima fila -------------------------------------------------------- */
   if (p1 && p2 && !eSegnaposto(nome(p1)) && !eSegnaposto(nome(p2))) {
-    met("06-prima-fila", `${EMOJI.griglia} PRIMA FILA — ${testa(s)}\n`
-      + `${nome(p1)} e ${nome(p2)} davanti a tutti.`);
+    met("06-prima-fila", `${EMOJI.griglia} PRIMA FILA${SP} — ${testa(s)}\n`
+      + `${nome(p1)} e ${nome(p2)} davanti a tutti${SP ? " nella sprint" : ""}.`);
   }
   /* 07 · la griglia (e 08 schieramento) ------------------------------------ */
   if (righe.length >= 2) {
-    const t = [`${EMOJI.griglia} LA GRIGLIA — ${testa(s)}`, "",
+    const t = [`${EMOJI.griglia} ${SP ? "LA GRIGLIA DELLA SPRINT" : "LA GRIGLIA"} — ${testa(s)}`, "",
       ...righe.map(r => `${r.pos}. ${nomeLista(r)}`)].join("\n");
     met("07-la-griglia", t);
     met("08-schieramento", t);
   }
+  return out;
+}
+
+/* ===========================================================================
+   Q1-bis (06/10/2026) — LA RESA «SOLO SPRINT»: 10 SPRINT esce quando la DG
+   pubblica la sprint, PRIMA di qualifica e gara. Solo quello che la sprint
+   sa: il podio, i distacchi, chi prende punti. Niente frasi della gara
+   (quelle parlano di vittoria del GP e di campionato).
+   =========================================================================== */
+export function componiDidascalieSprint(dati) {
+  const s = dati.sessione || {};
+  const righe = [...(dati.righe || [])].filter(r => (r.pos || 0) > 0)
+    .sort((a, b) => a.pos - b.pos);
+  const out = {};
+  const [v, p2, p3] = righe;
+  if (!v || eSegnaposto(nome(v))) return out;
+  const podio = [p2, p3].filter(Boolean)
+    .map(r => `${r.pos}. ${nomeLista(r)}${r.gap_testo ? ` (${r.gap_testo})` : ""}`);
+  const aPunti = righe.filter(r => Number(r.punti) > 0).length;
+  out["10-sprint"] = [`${EMOJI.gara} SPRINT — ${testa(s)}`,
+    `Vince ${conTeam(v)}.`, ...(podio.length ? ["", ...podio] : []),
+    ...(aPunti ? ["", `${EMOJI.punti} Punti ai primi ${aPunti}.`] : [])].join("\n")
+    + `\n\n${CODA}`;
   return out;
 }

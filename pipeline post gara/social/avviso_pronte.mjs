@@ -16,21 +16,30 @@ const arg = (n, r = null) => { const i = argv.indexOf("--" + n); return i >= 0 &
 const DA = arg("da") ? resolve(arg("da")) : null;
 const PANNELLO = arg("pannello", "https://dhn-multiverse.com/admin.html");
 
+/* le rese «da sole» (prima della gara): cosa dire nel messaggio */
+const SOLE = {
+  qualifica:        { icona: "🅿️", sessione: "QUALIFICA", frase: "POLE pronta, prima della gara. ", titolo: "🅿️ **POLE pronta** — grafiche della qualifica" },
+  sprint_qualifica: { icona: "🅿️", sessione: "SPRINT SHOOTOUT", frase: "POLE SPRINT pronta, prima della sprint. ", titolo: "🅿️ **POLE SPRINT pronta** — grafiche della sprint shootout" },
+  sprint:           { icona: "🏁", sessione: "SPRINT", frase: "Risultato SPRINT pronto, prima della gara. ", titolo: "🏁 **SPRINT pronta** — risultato della sprint" },
+};
+
 export function testoAvviso(manifesti, pannello = PANNELLO) {
   const righe = manifesti.sort((a, b) => a.gara_id - b.gara_id).map((m) => {
     const bollo = m.stato === "ufficiale" ? "✅ UFFICIALE" : m.stato === "provvisorio" ? "🟡 PROVVISORIO" : `⚪ ${String(m.stato || "?").toUpperCase()}`;
     const n = (m.voci || []).length, st = m.storie ?? (m.voci || []).filter((v) => v.storia).length;
     const salt = (m.saltate || []).length;
     const daFare = (m.voci || []).filter((v) => v.didascalia_origine && v.didascalia_origine !== "generata dai dati").length;
-    /* Q1 (02/10/2026): la resa «solo qualifica» si annuncia come POLE pronta */
-    const quali = m.modo === "qualifica";
-    return `${quali ? "🅿️ " : ""}**${m.categoria} · GP ${m.gp_nome}${m.round != null ? ` · R${m.round}` : ""}${quali ? " · QUALIFICA" : ""}** — ${bollo}\n`
-      + (quali ? "POLE pronta, prima della gara. " : "")
+    /* Q1 (02/10/2026): la resa «solo qualifica» si annuncia come POLE pronta.
+       Q1-bis (06/10): shootout = POLE SPRINT, sprint = SPRINT pronta. */
+    const sol = SOLE[m.modo];
+    return `${sol ? sol.icona + " " : ""}**${m.categoria} · GP ${m.gp_nome}${m.round != null ? ` · R${m.round}` : ""}${sol ? " · " + sol.sessione : ""}** — ${bollo}\n`
+      + (sol ? sol.frase : "")
       + `${n} grafiche${st ? ` + ${st} storie` : ""}${salt ? ` · ${salt} non fatte (dati mancanti)` : ""}${daFare ? ` · ${daFare} didascalie da completare` : ""}`
       + (m.storie_errore ? `\n⚠ storie: ${String(m.storie_errore).slice(0, 200)}` : "");
   });
-  const soloQuali = manifesti.length > 0 && manifesti.every((m) => m.modo === "qualifica");
-  const testo = `${soloQuali ? "🅿️ **POLE pronta** — grafiche della qualifica" : "🖼️ **Grafiche social pronte**"}\n\n${righe.join("\n\n")}\n\nPannello → Social: ${pannello}\n*Niente è uscito: si pubblica o si programma dal pannello.*`;
+  const soli = manifesti.length > 0 && manifesti.every((m) => SOLE[m.modo]) ? SOLE[manifesti[0].modo] : null;
+  const unico = soli && manifesti.every((m) => m.modo === manifesti[0].modo);
+  const testo = `${unico ? soli.titolo : "🖼️ **Grafiche social pronte**"}\n\n${righe.join("\n\n")}\n\nPannello → Social: ${pannello}\n*Niente è uscito: si pubblica o si programma dal pannello.*`;
   return { content: testo.slice(0, 1990), allowed_mentions: { parse: [] } };
 }
 

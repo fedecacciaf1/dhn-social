@@ -3,7 +3,8 @@
 <title>DHN — SPRINT</title>
 <!-- 10 SPRINT — come 01 ma su fondo chiaro, cosi' in feed la sprint non si
      confonde con la gara.  ?storico_id=NNN (sprint)  ?formato=post|storia
-     ⚠ La sprint DHN e' 25% di distanza a griglia invertita: i punti sono
+     ⚠ (S1) La sprint DHN era 25% di distanza a griglia invertita; dalla S2
+       e' come la F1: shootout → sprint → qualifica → gara. I punti sono
        quelli del blocco `sprint` del regolamento, e la vista li prende gia'
        dal posto giusto (`punti_cfg->'sprint'`), non da quelli della gara.
      ⚠ Se la sessione non e' di tipo sprint la grafica lo dice e disegna
@@ -135,7 +136,8 @@
     pezzi.push(P.esc(DHN.titoloTipo(s.info.tipo)));
     if (s.info.giri_totali) pezzi.push("<b>" + P.esc(s.info.giri_totali) + "</b> GIRI");
     if (s.info.bandiera_rossa) pezzi.push("BANDIERA ROSSA");
-    pezzi.push("GRIGLIA INVERTITA");
+    /* Q1-bis 06/10/2026: in S2 la sprint parte dalla griglia della SPRINT
+       SHOOTOUT, non piu' a griglia invertita (formato F1, scelta di Fede) */
     document.getElementById("sotto").innerHTML = pezzi.join("  ·  ");
 
     document.getElementById("podio").innerHTML = [2, 1, 3]

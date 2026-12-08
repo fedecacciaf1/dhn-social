@@ -314,7 +314,7 @@ prova("STORIA con la storia del manifesto NON 9:16: 400", async () => {
   const r = await L.pubblicaOra(M.d, storia(), utente); return r.http === 400 && /9:16/.test(r.esito.errore);
 });
 prova("formato sconosciuto: 400", async () => {
-  const M = mondo(); const r = await L.pubblicaOra(M.d, corpo({ formato: "reel" }), utente); return r.http === 400 && /formato/.test(r.esito.errore);
+  const M = mondo(); const r = await L.pubblicaOra(M.d, corpo({ formato: "video_lungo" }) /* C4: «reel» ora esiste (reel.ts) */, utente); return r.http === 400 && /formato/.test(r.esito.errore);
 });
 prova("POST senza formato: come prima (feed, con didascalia)", async () => {
   const M = mondo(); await L.pubblicaOra(M.d, corpo(), utente);

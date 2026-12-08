@@ -1,0 +1,134 @@
+{
+ "xawior_braccia_su": {
+  "larghezza_px": 113,
+  "cima_px": 165,
+  "altezza_img": 964,
+  "larghezza_img": 367,
+  "colonna": 179,
+  "cima_frazione": 0.1712,
+  "casco_su_altezza": 0.1172,
+  "riga_max": 216
+ },
+ "xawior_braccia_aperte": {
+  "larghezza_px": 110,
+  "cima_px": 8,
+  "altezza_img": 732,
+  "larghezza_img": 430,
+  "colonna": 204,
+  "cima_frazione": 0.0109,
+  "casco_su_altezza": 0.1503,
+  "riga_max": 61
+ },
+ "xawior_fermo": {
+  "larghezza_px": 207,
+  "cima_px": 7,
+  "altezza_img": 753,
+  "larghezza_img": 325,
+  "colonna": 152,
+  "cima_frazione": 0.0093,
+  "casco_su_altezza": 0.2749,
+  "riga_max": 193
+ },
+ "xawior_pugno": {
+  "larghezza_px": 383,
+  "cima_px": 51,
+  "altezza_img": 878,
+  "larghezza_img": 398,
+  "colonna": 193,
+  "cima_frazione": 0.0581,
+  "casco_su_altezza": 0.4362,
+  "riga_max": 172
+ },
+ "y2pier_braccia_su": {
+  "larghezza_px": 173,
+  "cima_px": 249,
+  "altezza_img": 1054,
+  "larghezza_img": 448,
+  "colonna": 204,
+  "cima_frazione": 0.2362,
+  "casco_su_altezza": 0.1641,
+  "riga_max": 342
+ },
+ "y2pier_braccia_aperte": {
+  "larghezza_px": 157,
+  "cima_px": 169,
+  "altezza_img": 928,
+  "larghezza_img": 692,
+  "colonna": 322,
+  "cima_frazione": 0.1821,
+  "casco_su_altezza": 0.1692,
+  "riga_max": 250
+ },
+ "y2pier_tifo": {
+  "larghezza_px": 252,
+  "cima_px": 6,
+  "altezza_img": 916,
+  "larghezza_img": 354,
+  "colonna": 177,
+  "cima_frazione": 0.0066,
+  "casco_su_altezza": 0.2751,
+  "riga_max": 234
+ },
+ "lazza_braccia_su": {
+  "larghezza_px": 113,
+  "cima_px": 165,
+  "altezza_img": 964,
+  "larghezza_img": 367,
+  "colonna": 179,
+  "cima_frazione": 0.1712,
+  "casco_su_altezza": 0.1172,
+  "riga_max": 216
+ },
+ "lazza_braccia_aperte": {
+  "larghezza_px": 110,
+  "cima_px": 8,
+  "altezza_img": 732,
+  "larghezza_img": 430,
+  "colonna": 204,
+  "cima_frazione": 0.0109,
+  "casco_su_altezza": 0.1503,
+  "riga_max": 61
+ },
+ "lazza_fermo": {
+  "larghezza_px": 109,
+  "cima_px": 7,
+  "altezza_img": 753,
+  "larghezza_img": 325,
+  "colonna": 152,
+  "cima_frazione": 0.0093,
+  "casco_su_altezza": 0.1448,
+  "riga_max": 193,
+  "misura": "regista 17 26/11: profilo delle larghezze riga per riga dalla cima (il collo stringe meno del 28 %, il metodo automatico non lo vede); controllata a occhio"
+ },
+ "luchetto_braccia_su": {
+  "larghezza_px": 182,
+  "cima_px": 222,
+  "altezza_img": 1062,
+  "larghezza_img": 590,
+  "colonna": 279,
+  "cima_frazione": 0.209,
+  "casco_su_altezza": 0.1714,
+  "riga_max": 313
+ },
+ "luchetto_fermo": {
+  "larghezza_px": 144,
+  "cima_px": 6,
+  "altezza_img": 916,
+  "larghezza_img": 354,
+  "colonna": 177,
+  "cima_frazione": 0.0066,
+  "casco_su_altezza": 0.1572,
+  "riga_max": 234,
+  "misura": "regista 17 26/11: profilo delle larghezze riga per riga dalla cima (il collo stringe meno del 28 %, il metodo automatico non lo vede); controllata a occhio"
+ },
+ "mennazz_fermo": {
+  "larghezza_px": 122,
+  "cima_px": 7,
+  "altezza_img": 847,
+  "larghezza_img": 306,
+  "colonna": 151,
+  "cima_frazione": 0.0083,
+  "casco_su_altezza": 0.144,
+  "riga_max": 63
+ }
+}

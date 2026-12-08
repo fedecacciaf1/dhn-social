@@ -1,0 +1,136 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>DHN — CAMPIONE (A · collage)</title>
+<!-- DIREZIONE A — giro 3 (Fede, 26/11 ~11:55: «quelle con mille Xawior dietro incasinano tutto, ne terrei uno unico»).
+     UNA sola figura: il campione a braccia al cielo, grande, nella luce della scuderia. Lo spazio che era del coro e dei
+     volti lo riempiono il FONDO e la LUCE (alone piu' largo, fascio dall'alto), non altri elementi.
+     Resta tutto il resto del giro 2: IL BATTITO che attraversa la scena (la linea ECG del marchio, i due battiti ai lati
+     dell'eroe, a destra specchiato) al posto della coppa (P70-72 scartati da Fede); il marchio DHN in alto a sinistra;
+     il nome, CAMPIONE in oro e ÉLITE in argento in rilievo sulla linea del battito; la riga coi numeri a 34 px; la storia
+     1080x1920 con 250 px liberi sopra e sotto. Le parole si ancorano dal BASSO e la figura finisce sfumata prima di loro
+     (il banco controlla che nessuna scritta stia sopra la figura). ?dati=campione_xawior_elite_s2  ?formato=post|storia
+     Il giro 2 (col coro) e' in anteprime/_giro2/sorgenti/. -->
+<link rel="stylesheet" href="campione.css">
+<style>
+  /* la luce che riempie lo spazio del coro (giro 3): un alone largo dietro l'eroe + il fascio dall'alto, come le altre
+     grafiche della famiglia (dhn-qualifica.css: il contenitore sfuma, dentro il trapezio) */
+  .alone-eroe { position: absolute; z-index: 1; left: 50%; width: 1240px; height: 1240px; margin-left: -620px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255,255,255,.26), color-mix(in srgb, var(--squadra) 52%, transparent) 30%,
+      color-mix(in srgb, var(--squadra) 18%, transparent) 62%, transparent 100%); }
+  .fascio { position: absolute; z-index: 1; left: 50%; top: -60px; width: 900px; margin-left: -450px; pointer-events: none;
+    filter: blur(14px); mix-blend-mode: screen; }
+  .fascio i { position: absolute; inset: 0; display: block; clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--squadra) 40%, #fff) 0%, color-mix(in srgb, var(--squadra) 40%, transparent) 45%, transparent 92%);
+    opacity: .30; }
+  .marchio { position: absolute; z-index: 8; left: 48px; height: 46px; width: auto; filter: drop-shadow(0 4px 14px rgba(0,0,0,.8)); }
+  .nome { position: absolute; z-index: 6; left: 0; right: 0; text-align: center; white-space: nowrap; font-family: var(--f-larga);
+    font-stretch: 125%; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #fff; line-height: 1;
+    filter: drop-shadow(0 4px 14px rgba(0,0,0,.9)); }
+  .nome span { display: inline-block; }
+  .parola.cen { position: absolute; z-index: 6; left: 0; right: 0; text-align: center; }
+  .piccola { position: absolute; z-index: 6; left: 0; right: 0; text-align: center; letter-spacing: .14em; font-weight: 700;
+    color: color-mix(in srgb, var(--squadra) 45%, #fff); }
+  .piccola span { display: inline-block; }
+  /* il battito della scena: la linea del marchio, grande, ai due lati dell'eroe */
+  .scena-ecg { position: absolute; z-index: 2; left: 0; right: 0; height: 0; pointer-events: none; }
+  .scena-ecg i { position: absolute; display: block; background: linear-gradient(90deg, var(--acc), var(--acc3) 60%, var(--acc));
+    -webkit-mask: url('campione/ecg_liscia_stirabile.svg') no-repeat left top / 100% 100%;
+            mask: url('campione/ecg_liscia_stirabile.svg') no-repeat left top / 100% 100%;
+    filter: drop-shadow(0 0 3px var(--accg)) drop-shadow(0 0 14px color-mix(in srgb, var(--acc) 85%, transparent)) drop-shadow(0 0 34px color-mix(in srgb, var(--acc) 45%, transparent)); }
+  .scena-ecg i.dx { transform: scaleX(-1); }
+</style>
+<body>
+<div class="tela" id="tela">
+  <div class="fondo"></div><div class="strisce"></div>
+  <div class="fascio" id="fascio"><i></i></div>
+  <div class="alone-eroe" id="aloneEroe"></div>
+  <div class="scena-ecg" id="scenaEcg"><i class="sx"></i><i class="dx"></i></div>
+  <div class="buio-basso" id="buio"></div>
+  <img class="marchio" id="marchio" alt="">
+  <div class="nome t" id="nome"><span></span></div>
+  <div class="parola cen t" id="w1"><span class="oro">CAMPIONE</span></div>
+  <div class="parola cen t" id="w2"><span class="argento"></span></div>
+  <div class="piccola spaziata t" id="piccola"><span></span></div>
+  <div class="grana"></div>
+</div>
+<script src="campione.js"></script>
+<script>
+(async function () {
+  var C = CAMP, tela = document.getElementById("tela");
+  var storia = C.param("formato", "post") === "storia";
+  if (storia) tela.classList.add("storia");
+  try {
+    var d = await C.dati("campione_xawior_elite_s2");
+    var nome = d.nome_grafica || d.nome;
+    if (!nome) throw new Error("dati senza nome del campione");
+    if (!d.figure || !d.figure.eroe) throw new Error("nessuna figura resa per " + nome + ": la grafica A non si fa senza (niente disegni)");
+    tela.classList.add("cat-" + (d.categoria || "elite"));
+    tela.style.setProperty("--squadra", d.colore || "#5b6e84");
+    var H = storia ? 1920 : 1350;
+
+    /* ── le parole, ancorate dal basso: prima si misurano, poi le figure si fermano sopra ── */
+    document.querySelector("#nome span").textContent = String(nome).toUpperCase();
+    document.querySelector("#w2 span").textContent = d.categoria === "rookie" ? "ROOKIE" : "ÉLITE";
+    /* Fede 26/11: una cosa sola, niente scritte che ripetono o spiegano (memoria feedback_niente_scritte_di_contorno) */
+    var n = d.numeri || {}, pezzi = [];
+    if (d.stagione) pezzi.push("STAGIONE " + d.stagione);
+    document.querySelector("#piccola span").textContent = pezzi.join("  ·  ");
+    await C.fontPronti();
+    var fondoTesto = storia ? 1650 : 1298;                 /* il fondo della riga piccola */
+    var fPic = C.entra(document.getElementById("piccola"), 984, 34, 30);
+    var fN = C.entra(document.getElementById("nome"), 900, 60, 30);
+    var f = C.entra(document.getElementById("w1"), storia ? 940 : 980, storia ? 165 : 160, 60);
+    document.getElementById("w2").style.fontSize = f + "px";
+    /* quote dal basso (le altezze in em sono quelle di Saira: maiuscole 0,70 em, accento di É 0,93 em) */
+    var yPic = fondoTesto - fPic * 1.05;
+    var hb = 70;                                           /* il battito sotto la parola: alto 70, tuffo 0,39 sotto il filo */
+    var yLinea = yPic - 0.39 * hb - 16;
+    var baseW2 = yLinea - 14;
+    var baseW1 = baseW2 - 0.93 * f - 16;                  /* l'accento di É deve restare sotto CAMPIONE, con 16 px d'aria */
+    var baseNome = baseW1 - 0.70 * f - 22;
+    /* si posa ogni riga misurando dove cade davvero la linea di base, cosi' non dipende dalle metriche */
+    function posa(el, base) {
+      el.style.top = "0px";
+      var sp = el.firstElementChild, T = tela.getBoundingClientRect();
+      var r = document.createRange(); r.selectNodeContents(sp.firstChild || sp);
+      var q = r.getBoundingClientRect(), cv = document.createElement("canvas").getContext("2d"), cs = getComputedStyle(sp);
+      cv.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily; try { cv.fontStretch = parseFloat(cs.fontStretch) >= 124 ? "expanded" : "normal"; } catch (e) { console.warn("fontStretch: " + e.message); }
+      var asc = cv.measureText("X").fontBoundingBoxAscent;
+      el.style.top = (base - (q.top - T.top + asc)) + "px";
+    }
+    posa(document.getElementById("piccola"), fondoTesto - 0.22 * fPic);
+    posa(document.getElementById("w2"), baseW2);
+    posa(document.getElementById("w1"), baseW1);
+    posa(document.getElementById("nome"), baseNome);
+    var cimaTesto = baseNome - 0.72 * fN;                 /* da qui in giu' le figure devono essere gia' sfumate */
+
+    /* la linea sotto ÉLITE, col battito a sinistra della parola */
+    var T = tela.getBoundingClientRect(), R = document.querySelector("#w2 span").getBoundingClientRect();
+    var sx = R.left - T.left + 0.04 * f;
+    var lb = Math.min(560, 2 * (sx - 30 - 24));
+    C.ecg(tela, { x0: 30, x1: 1050, y: yLinea, larghezzaBattito: lb, altezzaBattito: hb });
+
+    /* ── le figure ── */
+    var L = storia ? { eroe: { cx: 540, top: 272, alto: 1290 }, marchioTop: 270, ecgY: 820, ecgH: 230, alone: 300, fascio: 1300 }
+                   : { eroe: { cx: 540, top: 30, alto: 1120 }, marchioTop: 44, ecgY: 500, ecgH: 210, alone: -20, fascio: 950 };
+    document.getElementById("aloneEroe").style.top = L.alone + "px";
+    document.getElementById("fascio").style.height = L.fascio + "px";
+    document.getElementById("buio").style.top = (cimaTesto - 260) + "px";
+    var mar = document.getElementById("marchio"); mar.src = "campione/marchio_dhn_bianco.png"; mar.style.top = L.marchioTop + "px";
+    /* il battito della scena: due volte il disegno del marchio (sinistra dritto, destra specchiato), il filo dietro l'eroe */
+    var se = document.getElementById("scenaEcg"); se.style.top = L.ecgY + "px";
+    var lw = 560, hw = L.ecgH;
+    [].forEach.call(se.querySelectorAll("i"), function (i, k) {
+      i.style.cssText = "width:" + lw + "px;height:" + hw + "px;top:" + (-0.58 * hw) + "px;" + (k ? "left:" + (1080 - lw) + "px" : "left:0");
+    });
+
+    /* giro 3: UNA figura sola (Fede). Le pose del coro e i volti restano nei dati ma questa pagina non li usa. */
+    /* Fede 26/11: in ogni post una posa diversa -> la posa di questa grafica (post o storia), se no l'eroe */
+    var posaA = (d.figure.pose && d.figure.pose[storia ? "A_storia" : "A_post"]) || d.figure.eroe;
+    var att = [C.figura(tela, { src: posaA, nome: "eroe " + posaA.split("/").pop(), cx: L.eroe.cx, top: L.eroe.top,
+      alto: L.eroe.alto, taglio: cimaTesto - 6, classi: "fig-luce", z: 4, maschera: { tipo: "basso", da: .7, a: 1 } })];
+    await Promise.all(att);
+    await C.chiudi(tela);
+  } catch (e) { C.errore(e); }
+})();
+</script>

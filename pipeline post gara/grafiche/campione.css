@@ -1,0 +1,105 @@
+/* ===========================================================================
+   Blocco 43 — le grafiche social dei campioni: il vestito comune (A, C, D, scuderia, storia).
+   Token = quelli di `pipeline post gara/grafiche/dhn-grafiche.css` (non si inventa una palette):
+   carbone #0b0b0f, testo #f2f0e9, smorzato #9c9ca0, arancio #ff7000/#ff9233, oro #f4c430 solo per il primo.
+   Caratteri: Saira Condensed (nomi, numeri grandi), Chakra Petch (numeri e righe spaziate), Titillium (testo),
+   Saira Larga = Saira all'asse di larghezza 125 % (file locale della pipeline, OFL), per le parole giganti.
+   La B (classico) NON usa questo file: usa i CSS della pipeline cosi' come sono.
+   =========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800;900&family=Titillium+Web:wght@400;600;700;900&family=Chakra+Petch:wght@500;600;700&display=swap');
+@font-face { font-family: 'Saira Larga'; font-style: normal; font-weight: 100 900; font-stretch: 50% 125%; font-display: block;
+  src: url('saira-larga-latin.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Saira Larga'; font-style: normal; font-weight: 100 900; font-stretch: 50% 125%; font-display: block;
+  src: url('saira-larga-latin-ext.woff2') format('woff2-variations');
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --carbone: #0b0b0f; --txt: #f2f0e9; --dim: #9c9ca0; --acc: #ff7000; --acc2: #ff9233; --oro: #f4c430;
+  --f-larga: 'Saira Larga', 'Saira Condensed', sans-serif;
+  --f-cond: 'Saira Condensed', 'Titillium Web', sans-serif;
+  --f-num: 'Chakra Petch', 'Titillium Web', monospace;
+  --f-testo: 'Titillium Web', sans-serif;
+  --squadra: #00D7B4; --squadra2: #0E1418; --cat: #ff7000;
+  --acc3: #ffb066; --accg: #ff9a3c;
+}
+/* ROOKIE (regista 17, 26/11): il battito e i fili prendono il viola della categoria; l'ELITE resta arancio identico */
+.tela.cat-rookie { --acc: #a64dff; --acc2: #c48bff; --acc3: #d6b0ff; --accg: #b673ff; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #050507; }
+body { width: 1080px; overflow: hidden; }
+.tela { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #050607; color: var(--txt);
+  font-family: var(--f-testo); }
+.tela.storia { height: 1920px; }
+.tela.cat-rookie { --cat: #a64dff; }
+
+/* ── il fondo: buio, luce della scuderia, strisce diagonali, grana ── */
+.fondo { position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(60% 42% at 50% 40%, color-mix(in srgb, var(--squadra) 46%, transparent), transparent 72%),
+    radial-gradient(90% 60% at 50% 30%, color-mix(in srgb, var(--squadra) 18%, transparent), transparent 80%),
+    linear-gradient(180deg, #06090a 0%, #040505 100%); }
+.strisce { position: absolute; inset: -10%; z-index: 0; pointer-events: none;
+  background: repeating-linear-gradient(-58deg, transparent 0 46px,
+    color-mix(in srgb, var(--squadra) 38%, transparent) 46px 48px, transparent 48px 120px);
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 45%, transparent 35%, #000 75%);
+          mask-image: radial-gradient(70% 60% at 50% 45%, transparent 35%, #000 75%);
+  opacity: .35; }
+.grana { position: absolute; inset: 0; z-index: 9; pointer-events: none; opacity: .08; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); }
+.buio-basso { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(3,4,5,.72) 34%, rgba(3,4,5,.94) 62%, #030405 100%); }
+
+/* ── le figure: ogni immagine nel suo riquadro con misure fisse (il banco lo controlla) ── */
+.riquadro { position: absolute; overflow: hidden; z-index: 2; }
+.riquadro img { position: absolute; left: 0; top: 0; display: block; max-width: none; }
+.riquadro.dietro { z-index: 1; }
+.riquadro.davanti { z-index: 3; }
+.fig-luce img { filter: drop-shadow(0 0 1.5px rgba(255,255,255,.5))
+  drop-shadow(0 0 22px color-mix(in srgb, var(--squadra) 70%, transparent)) drop-shadow(0 26px 40px rgba(0,0,0,.6)); }
+.fig-ombra img { filter: brightness(.62) saturate(.9) drop-shadow(0 0 14px color-mix(in srgb, var(--squadra) 55%, transparent)); }
+/* giro 2: le figure del coro si LEGGONO (non spente nel nero): luce piena appena smorzata, filo di luce della scuderia */
+.fig-coro img { filter: brightness(.9) drop-shadow(0 0 1.5px rgba(255,255,255,.45))
+  drop-shadow(0 0 16px color-mix(in srgb, var(--squadra) 60%, transparent)) drop-shadow(0 18px 30px rgba(0,0,0,.65)); }
+/* la sfumatura in basso sta sul RIQUADRO, non sull'immagine: una maschera sull'<img> taglia anche il suo bagliore
+   (drop-shadow) al rettangolo dell'immagine, e sopra i pugni si vedeva lo spigolo (26/11, anteprima scuderie) */
+.sfuma { -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent 96%);
+         mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent 96%); }
+
+/* ── le parole: oro e argento IN RILIEVO (giro 2: «non gradiente piatto con la banda a meta'») ──
+   la faccia: metallo spazzolato in diagonale, piu' riflessi a quote diverse (niente orizzonte unico a meta');
+   il bordo: un filo chiaro (text-stroke) che fa da smusso; lo spessore: sei drop-shadow di 1 px che scendono di tono
+   (l'estrusione, come una lettera di metallo vista un po' dall'alto); poi l'ombra lontana sul fondo.
+   ⚠ drop-shadow e non text-shadow: col testo trasparente e background-clip:text il text-shadow copre la faccia.
+   ⚠ la scatola dello span si allunga in alto (padding .24em) e torna su col margine: senza, l'ACCENTO di «É» sta fuori
+     dalla scatola e il fondo ritagliato sul testo non lo dipinge (giro 1: l'accento usciva come un trattino grigio). */
+.oro, .argento { -webkit-background-clip: text; background-clip: text; color: transparent; }
+.oro { background-image: linear-gradient(172deg, #fff7d8 0%, #ffe38a 10%, #f2c13a 24%, #fff0b0 33%, #d79e22 44%,
+    #f6cf5a 56%, #b9800f 70%, #f3c64a 84%, #fff2bf 100%);
+  -webkit-text-stroke: 1.5px rgba(255, 244, 200, .55); }
+.argento { background-image: linear-gradient(172deg, #ffffff 0%, #f4f6f7 12%, #c9cfd3 26%, #ffffff 35%, #a9b1b7 47%,
+    #e6eaec 58%, #8e979e 71%, #dfe3e6 85%, #ffffff 100%);
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, .6); }
+.parola { white-space: nowrap; font-family: var(--f-larga); font-stretch: 125%; font-weight: 900; line-height: .86;
+  text-transform: uppercase; letter-spacing: -.005em; }
+.parola span { display: inline-block; padding: .24em .04em 0; margin-top: -.24em; }
+.parola span.oro { filter: drop-shadow(0 1px 0 #c9921c) drop-shadow(0 1px 0 #ad7812) drop-shadow(0 1px 0 #8f600b)
+  drop-shadow(0 1px 0 #734b06) drop-shadow(0 1px 0 #573803) drop-shadow(0 2px 0 #3b2602) drop-shadow(0 16px 22px rgba(0,0,0,.75)); }
+.parola span.argento { filter: drop-shadow(0 1px 0 #b8c0c6) drop-shadow(0 1px 0 #9aa3aa) drop-shadow(0 1px 0 #7d868d)
+  drop-shadow(0 1px 0 #626a71) drop-shadow(0 1px 0 #474e54) drop-shadow(0 2px 0 #2c3135) drop-shadow(0 16px 22px rgba(0,0,0,.75)); }
+.spaziata { white-space: nowrap; font-family: var(--f-num); font-weight: 600; letter-spacing: .42em; text-transform: uppercase; }
+
+/* ── la linea ECG del marchio (dhn-ecg-liscia.svg): il battito sta A LATO della parola, mai sopra ── */
+.ecg { position: absolute; z-index: 6; height: 4px; }
+.ecg .batt { position: absolute; bottom: -2px; left: 0; width: 300px; height: 74px;
+  background: linear-gradient(90deg, var(--cat), color-mix(in srgb, var(--cat) 60%, #fff));
+  -webkit-mask: url('campione/ecg_liscia_stirabile.svg') no-repeat left bottom / 100% 100%;
+          mask: url('campione/ecg_liscia_stirabile.svg') no-repeat left bottom / 100% 100%;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--cat) 70%, transparent)); }
+.ecg .filo { position: absolute; bottom: 0; height: 3px; right: 0; border-radius: 2px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--cat) 80%, #fff), color-mix(in srgb, var(--cat) 20%, transparent));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--cat) 60%, transparent); }
+
+/* ── avvisi del banco (un dato che manca si DICE, non si stampa 0) ── */
+.avviso { position: fixed; left: 0; right: 0; top: 0; z-index: 99; padding: 8px 14px; background: #7a1010; color: #fff;
+  font: 700 15px var(--f-testo); }

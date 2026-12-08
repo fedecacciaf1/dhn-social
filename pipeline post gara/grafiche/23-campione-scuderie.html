@@ -1,0 +1,123 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>DHN — CAMPIONE SCUDERIE (A · coppia)</title>
+<!-- DIREZIONE A, la sorella per le scuderie, giro 2. Reference di Fede 03 (due piloti della stessa scuderia, titolo
+     enorme, fascia coi numeri) e 21-22 (Mercedes campioni costruttori).
+     Giro 2 (critica Fable): STESSA SCALA misurata, non a occhio: ogni figura si scala perche' il suo CASCO venga largo
+     uguale (banco/misura_casco.py -> figure/_casco.json, larghezza del casco in px nell'immagine); i caschi alla stessa
+     quota. POSE DIVERSE (Xawior braccia dritte al cielo, Y2Pier_ braccia a V). Le figure finiscono sfumate PRIMA del nome
+     della scuderia: la scritta della tuta non tocca piu' MERCEDES (il banco ora lo controlla). Testi >= 30 px.
+     ?dati=scuderia_mercedes_elite_s2 -->
+<link rel="stylesheet" href="campione.css">
+<style>
+  .stella { position: absolute; z-index: 6; left: 50%; width: 92px; height: 92px; margin-left: -46px; object-fit: contain;
+    filter: drop-shadow(0 0 18px color-mix(in srgb, var(--squadra) 80%, transparent)) drop-shadow(0 8px 18px rgba(0,0,0,.8)); }
+  .nome { position: absolute; z-index: 6; left: 0; right: 0; text-align: center; white-space: nowrap; font-family: var(--f-larga);
+    font-stretch: 125%; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff; line-height: 1;
+    filter: drop-shadow(0 4px 14px rgba(0,0,0,.9)); }
+  .nome span { display: inline-block; }
+  .parola.cen { position: absolute; z-index: 6; left: 0; right: 0; text-align: center; }
+  .fascia { position: absolute; z-index: 6; left: 0; right: 0; height: 80px; display: flex; align-items: center; padding: 0 36px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--squadra) 30%, #050607), color-mix(in srgb, var(--squadra) 14%, #050607));
+    border-top: 2px solid color-mix(in srgb, var(--squadra) 80%, #fff); box-shadow: 0 -10px 40px color-mix(in srgb, var(--squadra) 25%, transparent); }
+  .fascia .pil { white-space: nowrap; font-family: var(--f-cond); font-weight: 800; font-size: 36px; letter-spacing: .05em; color: #fff; }
+  .fascia .pil i { font-style: normal; font-family: var(--f-num); font-weight: 700; font-size: 30px; color: color-mix(in srgb, var(--squadra) 60%, #fff); margin-left: 8px; }
+  .fascia .tot { white-space: nowrap; font-family: var(--f-larga); font-stretch: 125%; font-weight: 900; font-size: 40px; letter-spacing: .02em; }
+  .fascia .tot span { display: inline-block; padding-top: .2em; margin-top: -.2em; }
+  .fascia .bat { flex: 1; height: 44px; margin: 0 16px; position: relative; }
+  .fascia .bat svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .piccola { position: absolute; z-index: 6; left: 0; right: 0; text-align: center; letter-spacing: .14em; font-weight: 700;
+    color: color-mix(in srgb, var(--squadra) 45%, #fff); }
+  .piccola span { display: inline-block; }
+</style>
+<body>
+<div class="tela" id="tela">
+  <div class="fondo"></div><div class="strisce"></div>
+  <div class="buio-basso" id="buio"></div>
+  <img class="stella" id="stella" alt="">
+  <div class="nome t" id="nome"><span></span></div>
+  <div class="parola cen t" id="w1"><span class="oro">CAMPIONE</span></div>
+  <div class="parola cen t" id="w2"><span class="argento">SCUDERIE</span></div>
+  <div class="fascia" id="fascia"></div>
+  <div class="piccola spaziata t" id="piccola"><span></span></div>
+  <div class="grana"></div>
+</div>
+<script src="campione.js"></script>
+<script>
+(async function () {
+  var C = CAMP, tela = document.getElementById("tela");
+  /* STORIA (05/12/2026, campioni automatici): la stessa pagina a 1080x1920, come la A: stesse misure, tutto
+     piu' in basso dentro le zone sicure (niente nei primi e negli ultimi 250 px) */
+  var storia = C.param("formato", "post") === "storia";
+  if (storia) tela.classList.add("storia");
+  var GIU = storia ? 350 : 0;
+  function pilMisure(d) { return (d.piloti || []).every(function (p) { return p.casco_misura; }); }
+  try {
+    var d = await C.dati("scuderia_mercedes_elite_s2");
+    if (!d.nome) throw new Error("dati senza nome della scuderia");
+    var pil = (d.piloti || []).filter(function (p) { return p && (p.nome_grafica || p.nome); });
+    if (pil.length !== 2) throw new Error("servono i due piloti della scuderia (trovati " + pil.length + ")");
+    /* le misure del casco arrivano coi dati (figure_campioni.py); col ?dati= del banco, dal file del blocco 43 */
+    var casco = {};
+    if (pilMisure(d)) d.piloti.forEach(function (p) { casco[p.casco] = p.casco_misura; });
+    else {
+      var rc = await fetch("campione/_casco.json", { cache: "no-store" });
+      if (!rc.ok) throw new Error("campione/_casco.json -> HTTP " + rc.status);
+      casco = await rc.json();
+    }
+    tela.classList.add("cat-" + (d.categoria || "elite"));
+    tela.style.setProperty("--squadra", d.colore || "#5b6e84");
+    document.getElementById("stella").src = d.logo ? C.LOGHI + d.logo : "";
+    if (!d.logo) C.avviso("manca il logo della scuderia");
+
+    /* ── le parole, dal basso ── */
+    var nomi = pil.map(function (p) { return String(p.nome_grafica || p.nome).toUpperCase(); });
+    document.querySelector("#nome span").textContent = String(d.nome).toUpperCase();
+    var batt = '<svg viewBox="0 0 200 44" preserveAspectRatio="none"><path d="M0 26 L70 26 L78 32 L92 4 L104 40 L112 26 L200 26" fill="none" stroke="var(--acc)" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
+    var f = document.getElementById("fascia");
+    f.innerHTML = '<span class="pil t">' + C.esc(nomi[0]) + (pil[0].numero ? '<i>#' + pil[0].numero + '</i>' : '') + '</span>' +
+      '<div class="bat">' + batt + '</div>' +   /* Fede 26/11: una cosa sola, niente scritte che ripetono o spiegano (memoria feedback_niente_scritte_di_contorno) */
+      '<span class="pil t">' + C.esc(nomi[1]) + (pil[1].numero ? '<i>#' + pil[1].numero + '</i>' : '') + '</span>';
+    var pz = [d.categoria === "rookie" ? "ROOKIE" : "ÉLITE"]; if (d.stagione) pz.push("STAGIONE " + d.stagione);
+    document.querySelector("#piccola span").textContent = pz.join("  ·  ");
+
+    await C.fontPronti();
+    var fP = C.entra(document.getElementById("piccola"), 984, 32, 30);
+    var fN = C.entra(document.getElementById("nome"), 700, 56, 30);
+    var fz = C.entra(document.getElementById("w1"), 960, 150, 60);
+    document.getElementById("w2").style.fontSize = fz + "px";
+    function posa(el, base) {
+      el.style.top = "0px";
+      var sp = el.firstElementChild, T = tela.getBoundingClientRect(), r = document.createRange(); r.selectNodeContents(sp.firstChild || sp);
+      var q = r.getBoundingClientRect(), cv = document.createElement("canvas").getContext("2d"), cs = getComputedStyle(sp);
+      cv.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily; try { cv.fontStretch = parseFloat(cs.fontStretch) >= 124 ? "expanded" : "normal"; } catch (e) { console.warn("fontStretch: " + e.message); }
+      el.style.top = (base - (q.top - T.top + cv.measureText("X").fontBoundingBoxAscent)) + "px";
+    }
+    var fondo = 1300 + GIU, basePic = fondo - 0.22 * fP;
+    posa(document.getElementById("piccola"), basePic);
+    var topFascia = basePic - 0.72 * fP - 20 - 80;
+    f.style.top = topFascia + "px";
+    var baseW2 = topFascia - 20, baseW1 = baseW2 - 0.70 * fz - 18, baseN = baseW1 - 0.70 * fz - 22;
+    posa(document.getElementById("w2"), baseW2);
+    posa(document.getElementById("w1"), baseW1);
+    posa(document.getElementById("nome"), baseN);
+    var cimaTesto = baseN - 0.72 * fN;
+    document.getElementById("stella").style.top = (cimaTesto - 112) + "px";
+    document.getElementById("buio").style.top = (cimaTesto - 300) + "px";
+
+    /* ── le due figure, stessa scala del casco (M, misurata) ── */
+    var CASCO_PX = storia ? 165 : 135, CIMA_CASCO = storia ? 480 : 250,   /* storia: figure piu grandi, il vuoto in alto lo riempiono loro */ pos = storia ? [{ cx: 330 }, { cx: 760 }] : [{ cx: 300 }, { cx: 772 }];
+    var att = pil.map(function (p, i) {
+      var m = casco[p.casco];
+      if (!m) throw new Error("manca la misura del casco per " + p.casco + " (py banco/misura_casco.py " + p.casco + ")");
+      /* la figura del sito (ripiego) non ha il casco misurato: la si porta all'altezza dell'altra figura */
+      var alto = m.ripiego ? 820 : m.altezza_img * CASCO_PX / m.larghezza_px;
+      return C.figura(tela, { src: p.figura, nome: nomi[i] + " " + p.figura.split("/").pop(), cx: pos[i].cx,
+        top: CIMA_CASCO - m.cima_frazione * alto, alto: alto, taglio: cimaTesto - 120, classi: "fig-luce", z: 3 - i,
+        maschera: { tipo: "basso", da: .62, a: 1 } });
+    });
+    await Promise.all(att);
+    await C.chiudi(tela);
+  } catch (e) { C.errore(e); }
+})();
+</script>

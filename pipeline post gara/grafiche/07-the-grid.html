@@ -112,7 +112,7 @@
       tela.classList.add("g7b");
       document.getElementById("dentro").innerHTML =
         '<div class="asfalto"></div>' +
-        '<div class="parola"><span class="metallo">GRIGLIA DI PARTENZA</span></div>' +
+        '<div class="parola"><span class="metallo">' + (s.info.tipo === "sprint_qualifica" ? "GRIGLIA SPRINT" : "GRIGLIA DI PARTENZA") + '</span></div>' +
         '<div class="testa7"><span class="occ">' + occ + '</span>' + pagN + '</div>' +
         '<section class="griglia piazzole" id="griglia">' +
           fetta.map(function (r) { return postoB(r, r[chiave]); }).join("") + '</section>' +
