@@ -1,0 +1,864 @@
+{
+ "schema": 1,
+ "generato": "2026-12-08T17:33:10.524Z",
+ "secondi": 67,
+ "modo": "gara",
+ "sessione_tipo": "gara",
+ "gara_id": 379,
+ "qualifica_id": 378,
+ "sprint_id": 377,
+ "stagione_id": 10,
+ "categoria_id": 2,
+ "categoria": "ROOKIE",
+ "gp_nome": "Messico",
+ "gp_cc": "mx",
+ "round": 11,
+ "data_gara": "2026-11-26T22:29:20.408729+00:00",
+ "stato": "ufficiale",
+ "impronta_dati": "fd36625e5101e5d5",
+ "font": "locale",
+ "base_url": "https://fedecacciaf1.github.io/dhn-social/gare/379/",
+ "regole_meta_verificate_il": "2026-09-12",
+ "supabase": {
+  "byte": 1308349,
+  "richieste": 41,
+  "dalla_cache": 198,
+  "url_diversi": 37,
+  "per_tipo": {
+   "rest": 153911,
+   "storage": 1154438,
+   "altro": 0
+  },
+  "tetto_byte": 20971520,
+  "metodo": "content-length della risposta; se manca, corpo decompresso (per eccesso)"
+ },
+ "voci": [
+  {
+   "codice": "01",
+   "titolo": "RISULTATO",
+   "file": "01-race-result.jpg",
+   "miniatura": "min/01-race-result.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/01-race-result.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/379/min/01-race-result.jpg",
+   "sessione": 379,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 312482,
+   "miniatura_misure": "360x450",
+   "deviazione_pixel": 63.6,
+   "immagini_mancanti": 0,
+   "immagini_totali": 185,
+   "avviso_pagina": null,
+   "font": {
+    "Saira Condensed": true,
+    "Titillium Web": true,
+    "Chakra Petch": true
+   },
+   "didascalia": "🏁 GP Messico 🇲🇽 · Round 11\n\nCavastark porta a casa il GP. Qualcuno resta per strada: 4 ritiri.\n\n1. Cavastark · 2. FedeCaccia (+0.089) · 3. mennazz77 (+12.281)\n\n#DHNChampionship #F125 #simracing",
+   "didascalia_origine": "generata dai dati",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/01-race-result.jpg",
+    "miniatura": "storie/min/01-race-result.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 366640,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/storie/01-race-result.jpg"
+   }
+  },
+  {
+   "codice": "02",
+   "titolo": "VINCITORE",
+   "file": "02-winner.jpg",
+   "miniatura": "min/02-winner.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/02-winner.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/379/min/02-winner.jpg",
+   "sessione": 379,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 194005,
+   "miniatura_misure": "360x450",
+   "deviazione_pixel": 81.2,
+   "immagini_mancanti": 0,
+   "immagini_totali": 104,
+   "avviso_pagina": null,
+   "font": {
+    "Saira Condensed": true,
+    "Titillium Web": true,
+    "Chakra Petch": true
+   },
+   "didascalia": "🏆 GP Messico 🇲🇽 · Round 11\nCavastark porta a casa il GP.\n\n#DHNChampionship #F125 #simracing",
+   "didascalia_origine": "generata dai dati",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/02-winner.jpg",
+    "miniatura": "storie/min/02-winner.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 241550,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/storie/02-winner.jpg"
+   }
+  },
+  {
+   "codice": "03",
+   "titolo": "CLASSIFICA PILOTI",
+   "file": "03-driver-standings.jpg",
+   "miniatura": "min/03-driver-standings.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/03-driver-standings.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/379/min/03-driver-standings.jpg",
+   "sessione": 379,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 368459,
+   "miniatura_misure": "360x450",
+   "deviazione_pixel": 79.4,
+   "immagini_mancanti": 0,
+   "immagini_totali": 333,
+   "avviso_pagina": null,
+   "font": {
+    "Saira Condensed": true,
+    "Titillium Web": true,
+    "Chakra Petch": true
+   },
+   "didascalia": "📊 CLASSIFICA PILOTI — dopo il GP Messico 🇲🇽 · Round 11\nIn testa LAZZA995 con 221 punti.\n1. LAZZA995 — 221\n2. mennazz77 — 191\n3. Luchetto1212 — 172\n4. FedeCaccia — 158\n5. Cavastark — 134\n\n#DHNChampionship #F125 #simracing",
+   "didascalia_origine": "generata dai dati",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/03-driver-standings.jpg",
+    "miniatura": "storie/min/03-driver-standings.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 413858,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/storie/03-driver-standings.jpg"
+   }
+  },
+  {
+   "codice": "04",
+   "titolo": "CLASSIFICA SCUDERIE",
+   "file": "04-team-standings.jpg",
+   "miniatura": "min/04-team-standings.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/04-team-standings.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/379/min/04-team-standings.jpg",
+   "sessione": 379,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 333500,
+   "miniatura_misure": "360x450",
+   "deviazione_pixel": 81.4,
+   "immagini_mancanti": 0,
+   "immagini_totali": 322,
+   "avviso_pagina": null,
+   "font": {
+    "Saira Condensed": true,
+    "Titillium Web": true,
+    "Chakra Petch": true
+   },
+   "didascalia": "CLASSIFICA SCUDERIE — GP Messico 🇲🇽 · Round 11\nROOKIE\n\n#DHNChampionship #F125 #simracing",
+   "didascalia_origine": "solo titolo (da completare)",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/04-team-standings.jpg",
+    "miniatura": "storie/min/04-team-standings.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 383587,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/storie/04-team-standings.jpg"
+   }
+  },
+  {
+   "codice": "05",
+   "titolo": "POLE",
+   "file": "05-pole.jpg",
+   "miniatura": "min/05-pole.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/05-pole.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/379/min/05-pole.jpg",
+   "sessione": 378,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 207245,
+   "miniatura_misure": "360x450",
+   "deviazione_pixel": 77.6,
+   "immagini_mancanti": 0,
+   "immagini_totali": 104,
+   "avviso_pagina": null,
+   "font": {
+    "Saira Condensed": true,
+    "Titillium Web": true,
+    "Chakra Petch": true
+   },
+   "didascalia": "🅿️ POLE — GP Messico 🇲🇽 · Round 11\nmennazz77 (Williams). La pole non basta: mennazz77 chiude 3º.\n\n#DHNChampionship #F125 #simracing",
+   "didascalia_origine": "generata dai dati",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/05-pole.jpg",
+    "miniatura": "storie/min/05-pole.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 253889,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/storie/05-pole.jpg"
+   }
+  },
+  {
+   "codice": "06",
+   "titolo": "PRIMA FILA",
+   "file": "06-front-row.jpg",
+   "miniatura": "min/06-front-row.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/06-front-row.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/379/min/06-front-row.jpg",
+   "sessione": 378,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 229212,
+   "miniatura_misure": "360x450",
+   "deviazione_pixel": 72.7,
+   "immagini_mancanti": 0,
+   "immagini_totali": 7,
+   "avviso_pagina": null,
+   "font": {
+    "Saira Condensed": true,
+    "Titillium Web": true,
+    "Chakra Petch": true
+   },
+   "didascalia": "🚦 PRIMA FILA — GP Messico 🇲🇽 · Round 11\nmennazz77 e Luchetto1212 davanti a tutti.\n\n#DHNChampionship #F125 #simracing",
+   "didascalia_origine": "generata dai dati",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/06-front-row.jpg",
+    "miniatura": "storie/min/06-front-row.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 272682,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/storie/06-front-row.jpg"
+   }
+  },
+  {
+   "codice": "07",
+   "titolo": "LA GRIGLIA",
+   "file": "07-the-grid.jpg",
+   "miniatura": "min/07-the-grid.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/07-the-grid.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/379/min/07-the-grid.jpg",
+   "sessione": 378,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 288865,
+   "miniatura_misure": "360x450",
+   "deviazione_pixel": 76.8,
+   "immagini_mancanti": 0,
+   "immagini_totali": 23,
+   "avviso_pagina": null,
+   "font": {
+    "Saira Condensed": true,
+    "Titillium Web": true,
+    "Chakra Petch": true
+   },
+   "didascalia": "🚦 LA GRIGLIA — GP Messico 🇲🇽 · Round 11\n\n1. mennazz77\n2. Luchetto1212\n3. Cavastark\n4. LAZZA995\n5. FedeCaccia\n6. Apara90\n7. monoxide996\n8. Dani_deg_85\n9. italo95italia\n10. Trodo\n11. Lele\n12. Turiddu-pal\n13. Krosso_32Forever\n14. Vincent SV\n\n#DHNChampionship #F125 #simracing",
+   "didascalia_origine": "generata dai dati",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/07-the-grid.jpg",
+    "miniatura": "storie/min/07-the-grid.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 339160,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/storie/07-the-grid.jpg"
+   }
+  },
+  {
+   "codice": "08",
+   "titolo": "SCHIERAMENTO",
+   "file": "08-starting-line-up.jpg",
+   "miniatura": "min/08-starting-line-up.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/08-starting-line-up.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/379/min/08-starting-line-up.jpg",
+   "sessione": 378,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 314694,
+   "miniatura_misure": "360x450",
+   "deviazione_pixel": 78.6,
+   "immagini_mancanti": 0,
+   "immagini_totali": 13,
+   "avviso_pagina": null,
+   "font": {
+    "Saira Condensed": true,
+    "Titillium Web": true
+   },
+   "didascalia": "🚦 LA GRIGLIA — GP Messico 🇲🇽 · Round 11\n\n1. mennazz77\n2. Luchetto1212\n3. Cavastark\n4. LAZZA995\n5. FedeCaccia\n6. Apara90\n7. monoxide996\n8. Dani_deg_85\n9. italo95italia\n10. Trodo\n11. Lele\n12. Turiddu-pal\n13. Krosso_32Forever\n14. Vincent SV\n\n#DHNChampionship #F125 #simracing",
+   "didascalia_origine": "generata dai dati",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/08-starting-line-up.jpg",
+    "miniatura": "storie/min/08-starting-line-up.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 362880,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/storie/08-starting-line-up.jpg"
+   }
+  },
+  {
+   "codice": "09",
+   "titolo": "A PUNTI",
+   "file": "09-points.jpg",
+   "miniatura": "min/09-points.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/09-points.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/379/min/09-points.jpg",
+   "sessione": 379,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 189763,
+   "miniatura_misure": "360x450",
+   "deviazione_pixel": 81,
+   "immagini_mancanti": 0,
+   "immagini_totali": 104,
+   "avviso_pagina": null,
+   "font": {
+    "Saira Condensed": true,
+    "Titillium Web": true,
+    "Chakra Petch": true
+   },
+   "didascalia": "🎯 A PUNTI — GP Messico 🇲🇽 · Round 11\n\n1. Cavastark — 25\n2. FedeCaccia — 22\n3. mennazz77 — 19\n4. Dani_deg_85 — 18\n5. monoxide996 — 15\n6. Apara90 — 13\n7. Trodo — 11\n8. LAZZA995 — 9\n9. italo95italia — 7\n10. Turiddu-pal — 5\n\n#DHNChampionship #F125 #simracing",
+   "didascalia_origine": "generata dai dati",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/09-points.jpg",
+    "miniatura": "storie/min/09-points.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 238322,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/storie/09-points.jpg"
+   }
+  },
+  {
+   "codice": "10",
+   "titolo": "SPRINT",
+   "file": "10-sprint-result.jpg",
+   "miniatura": "min/10-sprint-result.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/10-sprint-result.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/379/min/10-sprint-result.jpg",
+   "sessione": 377,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 273838,
+   "miniatura_misure": "360x450",
+   "deviazione_pixel": 91.8,
+   "immagini_mancanti": 0,
+   "immagini_totali": 185,
+   "avviso_pagina": null,
+   "font": {
+    "Saira Condensed": true,
+    "Titillium Web": true,
+    "Chakra Petch": true
+   },
+   "didascalia": "SPRINT — GP Messico 🇲🇽 · Round 11\nROOKIE\n\n#DHNChampionship #F125 #simracing",
+   "didascalia_origine": "solo titolo (da completare)",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/10-sprint-result.jpg",
+    "miniatura": "storie/min/10-sprint-result.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 331761,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/storie/10-sprint-result.jpg"
+   }
+  },
+  {
+   "codice": "11",
+   "titolo": "TESTA A TESTA",
+   "file": "11-testa-a-testa.jpg",
+   "miniatura": "min/11-testa-a-testa.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/11-testa-a-testa.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/379/min/11-testa-a-testa.jpg",
+   "sessione": 379,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 235591,
+   "miniatura_misure": "360x450",
+   "deviazione_pixel": 72.5,
+   "immagini_mancanti": 0,
+   "immagini_totali": 7,
+   "avviso_pagina": null,
+   "font": {
+    "Saira Condensed": true,
+    "Titillium Web": true,
+    "Chakra Petch": true
+   },
+   "didascalia": "TESTA A TESTA — GP Messico 🇲🇽 · Round 11\nROOKIE\n\n#DHNChampionship #F125 #simracing",
+   "didascalia_origine": "solo titolo (da completare)",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/11-testa-a-testa.jpg",
+    "miniatura": "storie/min/11-testa-a-testa.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 277727,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/storie/11-testa-a-testa.jpg"
+   }
+  },
+  {
+   "codice": "12",
+   "titolo": "POSIZIONI GUADAGNATE",
+   "file": "12-miglior-recupero.jpg",
+   "miniatura": "min/12-miglior-recupero.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/12-miglior-recupero.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/379/min/12-miglior-recupero.jpg",
+   "sessione": 379,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 229243,
+   "miniatura_misure": "360x450",
+   "deviazione_pixel": 87,
+   "immagini_mancanti": 0,
+   "immagini_totali": 104,
+   "avviso_pagina": null,
+   "font": {
+    "Saira Condensed": true,
+    "Titillium Web": true,
+    "Chakra Petch": true
+   },
+   "didascalia": "📈 POSIZIONI GUADAGNATE — GP Messico 🇲🇽 · Round 11\nDani_deg_85 guadagna 4 posizioni, dalla 8ª alla 4ª.\n\n#DHNChampionship #F125 #simracing",
+   "didascalia_origine": "generata dai dati",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/12-miglior-recupero.jpg",
+    "miniatura": "storie/min/12-miglior-recupero.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 274530,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/storie/12-miglior-recupero.jpg"
+   }
+  },
+  {
+   "codice": "13",
+   "titolo": "GIRO VELOCE",
+   "file": "13-giro-veloce.jpg",
+   "miniatura": "min/13-giro-veloce.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/13-giro-veloce.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/379/min/13-giro-veloce.jpg",
+   "sessione": 379,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 207952,
+   "miniatura_misure": "360x450",
+   "deviazione_pixel": 82.3,
+   "immagini_mancanti": 0,
+   "immagini_totali": 104,
+   "avviso_pagina": null,
+   "font": {
+    "Saira Condensed": true,
+    "Titillium Web": true,
+    "Chakra Petch": true
+   },
+   "didascalia": "⏱️ GIRO VELOCE — GP Messico 🇲🇽 · Round 11\nIl passo migliore: Dani_deg_85 (Alpine), 1:18.198.\n\n#DHNChampionship #F125 #simracing",
+   "didascalia_origine": "generata dai dati",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/13-giro-veloce.jpg",
+    "miniatura": "storie/min/13-giro-veloce.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 254824,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/storie/13-giro-veloce.jpg"
+   }
+  },
+  {
+   "codice": "15",
+   "titolo": "LEADER DEL CAMPIONATO",
+   "file": "15-leader-campionato.jpg",
+   "miniatura": "min/15-leader-campionato.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/15-leader-campionato.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/379/min/15-leader-campionato.jpg",
+   "sessione": 379,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 185496,
+   "miniatura_misure": "360x450",
+   "deviazione_pixel": 92.3,
+   "immagini_mancanti": 0,
+   "immagini_totali": 104,
+   "avviso_pagina": null,
+   "font": {
+    "Saira Condensed": true,
+    "Titillium Web": true,
+    "Chakra Petch": true
+   },
+   "didascalia": "LEADER DEL CAMPIONATO — GP Messico 🇲🇽 · Round 11\nROOKIE\n\n#DHNChampionship #F125 #simracing",
+   "didascalia_origine": "solo titolo (da completare)",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/15-leader-campionato.jpg",
+    "miniatura": "storie/min/15-leader-campionato.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 228949,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/storie/15-leader-campionato.jpg"
+   }
+  },
+  {
+   "codice": "16",
+   "titolo": "I PRIMI TRE",
+   "file": "16-testa-classifica.jpg",
+   "miniatura": "min/16-testa-classifica.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/16-testa-classifica.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/379/min/16-testa-classifica.jpg",
+   "sessione": 379,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 199358,
+   "miniatura_misure": "360x450",
+   "deviazione_pixel": 63.1,
+   "immagini_mancanti": 0,
+   "immagini_totali": 7,
+   "avviso_pagina": null,
+   "font": {
+    "Saira Condensed": true,
+    "Titillium Web": true,
+    "Chakra Petch": true
+   },
+   "didascalia": "I PRIMI TRE — GP Messico 🇲🇽 · Round 11\nROOKIE\n\n#DHNChampionship #F125 #simracing",
+   "didascalia_origine": "solo titolo (da completare)",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/16-testa-classifica.jpg",
+    "miniatura": "storie/min/16-testa-classifica.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 242203,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/storie/16-testa-classifica.jpg"
+   }
+  },
+  {
+   "codice": "17",
+   "titolo": "RIEPILOGO GP",
+   "file": "17-albo-gp.jpg",
+   "miniatura": "min/17-albo-gp.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/17-albo-gp.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/379/min/17-albo-gp.jpg",
+   "sessione": 379,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 275092,
+   "miniatura_misure": "360x450",
+   "deviazione_pixel": 66.5,
+   "immagini_mancanti": 0,
+   "immagini_totali": 117,
+   "avviso_pagina": null,
+   "font": {
+    "Saira Condensed": true,
+    "Titillium Web": true,
+    "Chakra Petch": true
+   },
+   "didascalia": "🏁 RIEPILOGO — GP Messico 🇲🇽 · Round 11\n\nCavastark passa davanti e chiude i conti. Partire davanti non è servito a mennazz77. 4 ritiri lungo il percorso. Giro veloce a Dani_deg_85 in 1:18.198.\n\n#DHNChampionship #F125 #simracing",
+   "didascalia_origine": "generata dai dati",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/17-albo-gp.jpg",
+    "miniatura": "storie/min/17-albo-gp.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 312753,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/storie/17-albo-gp.jpg"
+   }
+  },
+  {
+   "codice": "18",
+   "titolo": "PASSO GARA",
+   "file": "18-passo-gara.jpg",
+   "miniatura": "min/18-passo-gara.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/18-passo-gara.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/379/min/18-passo-gara.jpg",
+   "sessione": 379,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 348470,
+   "miniatura_misure": "360x450",
+   "deviazione_pixel": 74.4,
+   "immagini_mancanti": 0,
+   "immagini_totali": 327,
+   "avviso_pagina": null,
+   "font": {
+    "Saira Condensed": true,
+    "Titillium Web": true,
+    "Chakra Petch": true
+   },
+   "didascalia": "PASSO GARA — GP Messico 🇲🇽 · Round 11\nROOKIE\n\n#DHNChampionship #F125 #simracing",
+   "didascalia_origine": "solo titolo (da completare)",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/18-passo-gara.jpg",
+    "miniatura": "storie/min/18-passo-gara.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 391835,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/storie/18-passo-gara.jpg"
+   }
+  },
+  {
+   "codice": "19",
+   "titolo": "TENUTA",
+   "file": "19-tenuta.jpg",
+   "miniatura": "min/19-tenuta.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/19-tenuta.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/379/min/19-tenuta.jpg",
+   "sessione": 379,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 368898,
+   "miniatura_misure": "360x450",
+   "deviazione_pixel": 79.4,
+   "immagini_mancanti": 0,
+   "immagini_totali": 325,
+   "avviso_pagina": null,
+   "font": {
+    "Saira Condensed": true,
+    "Titillium Web": true,
+    "Chakra Petch": true
+   },
+   "didascalia": "TENUTA — GP Messico 🇲🇽 · Round 11\nROOKIE\n\n#DHNChampionship #F125 #simracing",
+   "didascalia_origine": "solo titolo (da completare)",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/19-tenuta.jpg",
+    "miniatura": "storie/min/19-tenuta.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 417025,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/storie/19-tenuta.jpg"
+   }
+  },
+  {
+   "codice": "20",
+   "titolo": "COSTANZA",
+   "file": "20-costanza.jpg",
+   "miniatura": "min/20-costanza.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/20-costanza.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/379/min/20-costanza.jpg",
+   "sessione": 379,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 202571,
+   "miniatura_misure": "360x450",
+   "deviazione_pixel": 78.2,
+   "immagini_mancanti": 0,
+   "immagini_totali": 152,
+   "avviso_pagina": null,
+   "font": {
+    "Saira Condensed": true,
+    "Titillium Web": true,
+    "Chakra Petch": true
+   },
+   "didascalia": "COSTANZA — GP Messico 🇲🇽 · Round 11\nROOKIE\n\n#DHNChampionship #F125 #simracing",
+   "didascalia_origine": "solo titolo (da completare)",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/20-costanza.jpg",
+    "miniatura": "storie/min/20-costanza.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 247904,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/storie/20-costanza.jpg"
+   }
+  },
+  {
+   "codice": "21",
+   "titolo": "DUELLO INTERNO",
+   "file": "21-duello-interno.jpg",
+   "miniatura": "min/21-duello-interno.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/21-duello-interno.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/379/min/21-duello-interno.jpg",
+   "sessione": 379,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 295294,
+   "miniatura_misure": "360x450",
+   "deviazione_pixel": 71.5,
+   "immagini_mancanti": 0,
+   "immagini_totali": 318,
+   "avviso_pagina": null,
+   "font": {
+    "Saira Condensed": true,
+    "Titillium Web": true,
+    "Chakra Petch": true
+   },
+   "didascalia": "DUELLO INTERNO — GP Messico 🇲🇽 · Round 11\nROOKIE\n\n#DHNChampionship #F125 #simracing",
+   "didascalia_origine": "solo titolo (da completare)",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/21-duello-interno.jpg",
+    "miniatura": "storie/min/21-duello-interno.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 338863,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/379/storie/21-duello-interno.jpg"
+   }
+  }
+ ],
+ "saltate": [
+  {
+   "codice": "14",
+   "file": "14-strategia.html",
+   "sessione": "379",
+   "motivo": "ATTENZIONE: 13 gomme con un codice mescola non riconosciuto (escono grigie col «?»). Va chiesto a Fede."
+  },
+  {
+   "codice": "22",
+   "file": "22-campione.html",
+   "sessione": "379",
+   "motivo": "niente da disegnare — nessun campione piloti deciso in questa categoria"
+  },
+  {
+   "codice": "23",
+   "file": "23-campione-scuderie.html",
+   "sessione": "379",
+   "motivo": "niente da disegnare — nessun campione scuderie deciso in questa categoria"
+  },
+  {
+   "codice": "24",
+   "file": "24-campione-stagione.html",
+   "sessione": "379",
+   "motivo": "niente da disegnare — nessun campione piloti deciso in questa categoria"
+  }
+ ],
+ "storie": 20,
+ "storie_errore": null
+}
