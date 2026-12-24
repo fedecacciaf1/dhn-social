@@ -1,0 +1,116 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><title>Pandoro Gate, grafiche social</title>
+<style>
+@font-face{font-family:Larga;src:url(font/saira-larga-latin.woff2) format('woff2');font-weight:100 900;font-stretch:50% 125%}
+@font-face{font-family:Chakra;src:url(font/ChakraPetch-700.woff2) format('woff2');font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;overflow:hidden;background:#07080c;color:#fff;font-family:Larga;font-weight:900;font-stretch:125%;position:relative}
+.vort{position:absolute;left:-200px;top:-395px;width:1480px;height:2160px;object-fit:cover;filter:saturate(1.15) brightness(.95)}
+.buio{position:absolute;inset:0;background:radial-gradient(ellipse 62% 50% at 50% 46%,rgba(7,8,12,.05),rgba(7,8,12,.42) 62%,rgba(7,8,12,.92) 100%)}
+.buio.f{background:radial-gradient(ellipse 80% 70% at 50% 50%,rgba(7,8,12,.62),rgba(7,8,12,.55) 55%,rgba(7,8,12,.9) 100%)}
+canvas{position:absolute;left:0;top:0}
+#palco{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.storia{height:1920px}.storia #palco{top:250px}.storia .buio,.storia canvas{top:-250px;bottom:auto;height:1920px}
+.carta{position:absolute;left:0;top:0;width:1080px;height:1350px;-webkit-mask-image:linear-gradient(180deg,#000 61%,transparent 70%)}
+.pg{position:absolute;filter:drop-shadow(0 14px 26px rgba(0,0,0,.75))}
+.taglio{clip-path:polygon(0 0,calc(100% - 64px) 0,100% 64px,100% 100%,64px 100%,0 calc(100% - 64px))}
+.gig{position:absolute;left:0;width:1080px;text-align:center;line-height:1;white-space:nowrap}
+.gig b,.gig i{font-weight:900;font-style:normal;display:block}
+.gig i{position:absolute;left:0;top:0;width:100%;color:#6d3a05;-webkit-text-stroke:14px #1a0d02;paint-order:stroke fill;text-shadow:0 3px 0 #8a4d0a,0 6px 0 #7a4208,0 9px 0 #6a3806,0 12px 0 #552c04,0 16px 0 #3b1e02,0 30px 50px rgba(0,0,0,.95),0 0 80px rgba(255,150,20,.55)}
+.gig b{position:relative;background:linear-gradient(180deg,#fffbe0 0%,#ffe27a 24%,#f2b526 47%,#a9650c 52%,#e9a925 66%,#ffe68a 86%,#fff6cf 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.arg i{color:#4a505b;-webkit-text-stroke:10px #0b0d12;text-shadow:0 3px 0 #6d7480,0 6px 0 #4c525d,0 9px 0 #333842,0 24px 40px rgba(0,0,0,.95)}
+.arg b{background:linear-gradient(180deg,#fff 0%,#e9edf3 30%,#c3c9d4 49%,#79818f 54%,#cfd5de 70%,#fff 100%);-webkit-background-clip:text;background-clip:text}
+.ev{position:absolute;left:0;width:1080px;text-align:center;font-family:Chakra;font-weight:700;letter-spacing:9px;font-size:27px;color:#ffc58a}
+.sfoca{position:absolute;left:157px;top:236px;width:766px;height:330px;backdrop-filter:blur(13px) brightness(.72);-webkit-mask-image:linear-gradient(180deg,transparent,#000 20%,#000 68%,transparent)}
+.num{position:relative;line-height:1;white-space:nowrap}.num i{position:absolute;left:0;top:0;font-style:normal;color:#1a0d02;-webkit-text-stroke:7px #0b0906;text-shadow:0 4px 0 #0b0906,0 10px 16px rgba(0,0,0,.8)}
+.num b{position:relative;font-weight:900;background:linear-gradient(180deg,#fffbe0 0%,#ffe27a 26%,#f2b526 48%,#b56f10 54%,#eeb233 70%,#fff0b0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num.giu b{background:linear-gradient(180deg,#fff 0%,#dfe3ea 30%,#b3bac6 49%,#6f7785 55%,#c3c9d4 74%,#fff 100%);-webkit-background-clip:text;background-clip:text}
+.logo{display:flex;align-items:center;justify-content:center}.logo img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+</style><body><script>
+// tutto quello che cambia da una gara all'altra sta in dati_gN.js, che lo scrive fai_grafiche.py: qui solo il disegno
+const LEGHE={CFS:{c:'#c79a3c',s:'#4a3608'},DHN:{c:'#ff6e01',s:'#6b2700'},VDA:{c:'#27c6d8',s:'#063f49'},PRL:{c:'#8d95a0',s:'#2b2f36'},LN:{c:'#d23c9b',s:'#4b0f45'}};
+document.write('<script src="'+encodeURI(new URLSearchParams(location.search).get('d')||'dati_g1.js')+'"><\/script>');</script><script>
+const q=new URLSearchParams(location.search),g=q.get('g');if(q.get('f')==='storia')document.body.classList.add('storia');document.body.insertAdjacentHTML('afterbegin','<div id=palco></div>');const ALT=q.get('f')==='storia'?1920:1350;const B=document.getElementById('palco');const add=h=>B.insertAdjacentHTML('beforeend',h);
+const LOGO=(s,w,h)=>`<div class="logo" style="width:${w}px;height:${h}px"><img src="img/leghe/${s}.png"></div>`;
+const gig=(t,y,px,cls='')=>`<div class="gig ${cls}" style="top:${y}px;font-size:${px}px"><i>${t}</i><b>${t}</b></div>`;
+function scintille(n,seme){add(`<canvas id="c" width="1080" height="${ALT}"></canvas>`);const c=document.getElementById('c').getContext('2d');let s=seme;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let i=0;i<n;i++){const x=r()*1080,y=r()*ALT,d=.8+r()*r()*5,a=.25+r()*.7;c.fillStyle=r()>.35?`rgba(255,${170+r()*70|0},110,${a})`:`rgba(255,255,255,${a})`;c.shadowColor='#ff8a1c';c.shadowBlur=d*3;c.beginPath();c.arc(x,y,d,0,7);c.fill();}}
+const EVENTO=`GARA ${D.gara} // ${D.pista}`;
+const segno=v=>v>0?'+'+v:v<0?'\u2212'+Math.abs(v):'0';
+function fondo(scuro){add(`<img class="vort" src="img/vortice_arancio.jpg"><div class="buio ${scuro?'f':''}"></div>`)}
+
+// 1-2: la carta con la macchina che esce dai bordi (neon F1 + carta del Pandoro)
+function eroe(E,parola,py,px,seme,tinta){
+ fondo();const {img:chi,x0,y0,k}=E.foto,nome=E.nome,sotto=E.sotto;
+ const CX=130,CY=120,CW=820,CH=870;
+ add(`<div class="carta"><div style="position:absolute;left:${CX}px;top:${CY}px;width:${CW}px;height:${CH}px;filter:drop-shadow(0 0 16px ${tinta}) drop-shadow(0 0 54px ${tinta})"><div class="taglio" style="position:absolute;inset:0;background:${tinta}"></div></div>
+ <div class="taglio" style="position:absolute;left:${CX+7}px;top:${CY+7}px;width:${CW-14}px;height:${CH-14}px;background:#0a0b10"></div>
+ <div class="taglio" style="position:absolute;left:${CX+17}px;top:${CY+17}px;width:${CW-34}px;height:${CH-34}px;background:#fff1c9"></div>
+ <div class="taglio" style="position:absolute;left:${CX+20}px;top:${CY+20}px;width:${CW-40}px;height:${CH-40}px;background:#0a0b10;overflow:hidden">
+  <img src="img/vortice_arancio.jpg" style="position:absolute;left:-130px;top:-420px;width:1040px;opacity:.75">
+  ${E.foto.sfondo===false?'':`<img src="img/${chi}.jpg" style="position:absolute;left:${x0-CX-20}px;top:${y0-CY-20}px;width:${1920*k}px;filter:brightness(.62) saturate(1.1);-webkit-mask-image:linear-gradient(180deg,transparent 13%,#000 34%)">`}
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,12,.0) 55%,rgba(7,8,12,.75) 86%,#07080c 100%)"></div></div></div>
+ <div class="sfoca"></div>
+ <img src="img/${chi}_auto.png" style="position:absolute;left:${x0}px;top:${y0}px;width:${1920*k}px;filter:drop-shadow(0 22px 24px rgba(0,0,0,.75))">`);
+ scintille(120,seme);
+ add(`<img class="pg" src="img/pandoro_gate.png" style="width:400px;left:340px;top:-22px">`);
+ add(`<div style="position:absolute;left:290px;top:284px;filter:drop-shadow(0 6px 22px rgba(0,0,0,.9)) drop-shadow(0 0 60px rgba(0,0,0,.8))">${LOGO(E.lega,500,210)}</div>`);
+ add(gig(parola,py,px));
+ add(`<div style="position:absolute;left:0;top:1092px;width:1080px;display:flex;align-items:center;justify-content:center;gap:34px"><div class="stringi" data-w="940" style="font-size:${sotto?104:124}px;line-height:1;white-space:nowrap">${nome}</div></div>`);
+ add(`<div style="position:absolute;left:0;top:1200px;width:1080px;text-align:center;font-family:Chakra;font-weight:700;font-size:68px;line-height:1">${sotto}</div>`);
+ add(`<div class="ev" style="top:1288px;font-size:24px">${EVENTO}</div>`);
+}
+const testa=(t,px,ev)=>{add(`<img class="pg" src="img/pandoro_gate.png" style="width:300px;left:390px;top:34px">`);add(gig(t,272,px));add(`<div class="ev" style="top:${272+px+14}px">${ev}</div>`)};
+
+if(g==='pole')eroe(D.pole,'POLE',828,258,5862,'#ffb52e');
+if(g==='vincitore')eroe(D.vincitore,'VINCITORE',862,164,4885,'#ff7a12');
+if(g==='arrivo'){fondo(1);scintille(90,4242);testa("ORDINE D’ARRIVO",92,EVENTO);
+ add('<div style="position:absolute;left:60px;top:432px;width:960px">'+D.arrivo.map((r,i)=>{const L=LEGHE[r[1]];const h=i?78:104;return `<div style="display:flex;height:${h}px;margin-bottom:7px;box-shadow:0 8px 20px rgba(0,0,0,.45)">
+  <div style="width:96px;background:${i?'#0c0d12':'#fff'};color:${i?'#fff':'#0c0d12'};display:flex;align-items:center;justify-content:center;font-size:${i?42:62}px">${r[3]}</div>
+  <div style="width:150px;background:#0c0d12;display:flex;align-items:center;justify-content:center">${LOGO(r[1],112,h-16)}</div>
+  <div style="flex:1;background:linear-gradient(90deg,${L.c},${L.s});display:flex;align-items:center;padding-left:28px;font-size:${i?38:56}px;text-shadow:0 2px 8px rgba(0,0,0,.45)"><span class="stringi" data-w="528">${r[0]}</span></div>
+  <div style="width:132px;background:${i?'#0c0d12':'#ffc53d'};color:${i?'#fff':'#0c0d12'};display:flex;align-items:center;justify-content:center;font-size:${i?46:66}px">${r[2]}</div></div>`}).join('')+'</div>');}
+const chip=(v,w,h,px)=>`<div style="width:${w}px;height:${h}px;background:${v>0?'#12b35c':v<0?'#e0222e':'#5b6270'};display:flex;align-items:center;justify-content:center;font-size:${px}px;line-height:1">${segno(v)}</div>`;
+const pezzo=(x,h,px)=>`<div style="display:flex;align-items:center;gap:9px"><img src="img/${x[0]}.webp" style="height:${h}px;display:block;filter:drop-shadow(0 5px 10px rgba(0,0,0,.7))${x[1]<=0?' saturate(.45) brightness(.7)':''}"><div class="num ${x[1]<=0?'giu':''}" style="font-size:${px}px"><i>${segno(x[1])}</i><b>${segno(x[1])}</b></div></div>`;
+if(g==='leghe'){fondo(1);scintille(90,777);testa('CLASSIFICA LEGHE',86,'DOPO '+EVENTO);
+ const et=(t,x,w)=>`<div style="position:absolute;left:${x}px;width:${w}px;top:430px;text-align:center;font-family:Chakra;font-weight:700;font-size:28px;letter-spacing:3px">${t}</div>`;
+ add(et('CARTE',424,330)+et('PUNTI',760,260));
+ add('<div style="position:absolute;left:60px;top:474px;width:960px">'+D.torneo.map((r,i)=>{const L=LEGHE[r[0]];const h=i?138:190;const v=D.esiti[r[0]],tre=v.length>2;return `<div style="position:relative;display:flex;height:${h}px;margin-bottom:11px;background:linear-gradient(90deg,${L.s} 0%,${L.c} 100%);box-shadow:0 12px 28px rgba(0,0,0,.55)${i?'':',0 0 60px rgba(255,190,60,.55)'}">
+  <div style="width:110px;background:${i?'#0c0d12':'#fff'};color:${i?'#fff':'#0c0d12'};display:flex;align-items:center;justify-content:center;font-size:${i?64:96}px">${i+1}</div>
+  <div style="flex:1;background:linear-gradient(90deg,#0c0d12 0%,rgba(12,13,18,.86) 70%,rgba(12,13,18,.12) 100%);display:flex;align-items:center"><div style="width:${tre?204:254}px;display:flex;justify-content:center">${LOGO(r[0],tre?176:i?196:226,h-(i?40:36))}</div><div style="width:${tre?380:330}px;display:flex;justify-content:center;gap:${tre?10:14}px">${v.map(x=>pezzo(x,tre?84:h-(i?34:58),tre?32:v.length>1?40:56)).join('')}</div></div>
+  <div style="width:260px;display:flex;align-items:center;justify-content:center;font-size:${i?104:140}px;text-shadow:0 5px 16px rgba(0,0,0,.5)">${r[1]<0?'\u2212'+-r[1]:r[1]}</div></div>`}).join('')+'</div>');}
+if(g==='carte'){fondo(1);scintille(110,31337);testa('LE CARTE GIOCATE',82,EVENTO);
+ const n=D.carte.length,su=n>5?Math.ceil(n/2):3,cw=n>5?(su>4?168:208):262,ch=cw*1051/720,f=cw/262,py=n>5?[450,872]:[436,890],passo=n>5?1080/su:333;
+ const P=D.carte.map((_,i)=>{const r=i<su?0:1,m=r?n-su:su,j=r?i-su:i;return n>5?[Math.round((1080-(m-1)*passo-cw)/2+j*passo),py[r]]:[[76,436],[409,436],[742,436],[242,890],[576,890]][i]});
+ add(D.carte.map((r,i)=>{const [x,y]=P[i],ok=r[2]>0;return `<div style="position:absolute;left:${x}px;top:${y}px;width:${cw}px">
+  <img src="img/${r[1]}.webp" style="width:${cw}px;display:block;filter:drop-shadow(0 0 26px ${r[3]}) ${ok?'':'saturate(.55) brightness(.72)'}">
+  <div style="position:absolute;left:-14px;top:${ch-82*f}px;width:${cw+28}px;height:${104*f}px;display:flex;box-shadow:0 12px 26px rgba(0,0,0,.7)"><div style="flex:1;background:#0c0d12;display:flex;align-items:center;justify-content:center">${LOGO(r[0],140*f,84*f)}</div><div style="width:${122*f}px;background:${ok?'#12b35c':r[2]<0?'#e0222e':'#5b6270'};display:flex;align-items:center;justify-content:center;font-size:${66*f}px">${segno(r[2])}</div></div></div>`}).join(''));}
+if(g==='sorpasso'){fondo();scintille(120,909);
+ add(`<img class="pg" src="img/pandoro_gate.png" style="width:300px;left:390px;top:34px">`);add(gig('PER UN SORPASSO',268,88));
+ add(`<img src="img/006.webp" style="position:absolute;left:322px;top:414px;width:436px;transform:rotate(-3deg);filter:drop-shadow(0 0 34px #a35cff) drop-shadow(0 0 80px #7a2cff)">`);
+ const col=(s,n,x,ok)=>`<div style="position:absolute;left:${x}px;top:930px;width:400px;text-align:center"><div style="display:flex;justify-content:center">${LOGO(s,210,150)}</div><div style="font-size:210px;line-height:.98;color:${ok?'#ffc53d':'#fff'};text-shadow:0 8px 0 rgba(0,0,0,.55),0 24px 50px rgba(0,0,0,.95)">${n}</div></div>`;
+ add(col(...D.sorpasso[0],20,0)+col(...D.sorpasso[1],660,1));
+ add(`<div class="ev" style="top:1288px;font-size:24px">SORPASSI IN ${EVENTO}</div>`);}
+
+// un post per lega: la sua carta, i punti, e a destra la prova
+// (titoli, righe accese e punti arrivano da titoli.py)
+const POST=D.post,CONTA={SORPASSI:D.sorpassi,PENALITA:D.penalita},TORRE={Q:D.Q,G:D.G};
+if(POST[g]){const P=POST[g],S=P.lega,K0=[P.carta,P.punti];fondo(1);scintille(90,g.charCodeAt(0)*733);
+ add(`<div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 46% at 26% 52%,${P.a}55,transparent 72%)"></div>`);
+ add(`<img class="pg" src="img/pandoro_gate.png" style="width:264px;left:46px;top:16px">`);
+ add(`<div style="position:absolute;left:560px;top:40px">${LOGO(S,470,172)}</div>`);
+ add(gig(P.t,236,80,'adatta'));add(P.f?`<div class="ev" style="top:338px;letter-spacing:1px;color:#fff"><span class="stringi" data-w="1000" style="font-size:27px;white-space:nowrap">${P.f}</span></div>`:`<div class="ev" style="top:330px;font-size:24px">${P.e}</div>`);
+ const cw=450,ch=cw*1051/720,Y=386,cy=Y+36;
+ add(`<img src="img/${K0[0]}.webp" style="position:absolute;left:50px;top:${cy}px;width:${cw}px;filter:drop-shadow(0 0 30px ${P.a}) drop-shadow(0 0 70px ${P.a}88)">`);
+ add(`<div style="position:absolute;left:125px;top:${cy+ch-30}px;box-shadow:0 14px 30px rgba(0,0,0,.75)">${chip(K0[1],300,158,124)}</div>`);
+ if(P.torre){const T=TORRE[P.torre],rh=Math.min(43.2,924/T.length-3);add(`<div style="position:absolute;left:530px;top:${Y}px;width:500px">`+T.map(x=>{const mio=x[2]===S,vivo=(P.ok||[]).includes(x[0])||(P.no||[]).includes(x[0]),riv=(P.altri||[]).includes(x[0]),K=LEGHE[x[2]],sg=(P.segni||{})[x[0]];
+  const acc=vivo||riv, pc=(P.ok||[]).includes(x[0])?'#12b35c':(P.no||[]).includes(x[0])?'#e0222e':acc?'#fff':'#0c0d12', pt=pc==='#fff'?'#0c0d12':'#fff';
+  return `<div style="display:flex;height:${rh}px;margin-bottom:3px;${acc?'box-shadow:0 0 22px '+K.c+'aa;position:relative;z-index:2':mio?'':'opacity:.55'}"><div style="width:60px;background:${pc};color:${pt};display:flex;align-items:center;justify-content:center;font-size:26px">${x[0]}</div><div style="width:84px;background:#0c0d12;display:flex;align-items:center;justify-content:center">${LOGO(x[2],66,36)}</div><div style="flex:1;background:${acc?`linear-gradient(90deg,${K.c},${K.s})`:mio?K.s:'#15171e'};display:flex;align-items:center;padding-left:16px;font-size:${acc?27:23}px;white-space:nowrap"><span class="stringi" data-w="${sg?250:336}">${x[1]}</span></div>${sg?`<div style="width:78px;background:#0c0d12;color:${sg[0]==='+'?'#2fe07f':sg==='0'?'#aab0bb':'#ff5a62'};display:flex;align-items:center;justify-content:center;font-size:26px">${sg}</div>`:''}</div>`}).join('')+'</div>');}
+ else{const o=Object.entries(CONTA[P.conta]).sort((a,b)=>(a[1]-b[1])*P.verso||(a[0]===S?1:0)-(b[0]===S?1:0)),mx=Math.max(...o.map(x=>x[1]))||1;
+  add(`<div style="position:absolute;left:530px;top:${Y}px;width:500px">`+o.map(x=>{const K=LEGHE[x[0]],v=P.vivi.includes(x[0]);return `<div style="position:relative;height:174px;margin-bottom:11px;background:#0c0d12;overflow:hidden;${v?'box-shadow:0 0 34px '+K.c+'99':'opacity:.72'}"><div style="position:absolute;left:0;top:0;bottom:0;width:${100*x[1]/mx}%;background:linear-gradient(90deg,${K.s},${K.c})"></div><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 16px"><div style="background:#0c0d12;padding:10px 14px">${LOGO(x[0],170,112)}</div><div style="font-size:116px;text-shadow:0 4px 14px rgba(0,0,0,.7)">${String(x[1]).replace('.',',')}<span style="font-size:56px">${P.um}</span></div></div></div>`}).join('')+'</div>');}
+}
+document.fonts.ready.then(()=>document.querySelectorAll('.adatta').forEach(e=>{const m=document.createElement('span');m.style.cssText='position:absolute;white-space:nowrap;visibility:hidden;font-size:100px';m.textContent=e.querySelector('b').textContent;e.appendChild(m);e.style.fontSize=Math.min(92,100*940/m.offsetWidth)+'px';m.remove();})).then(()=>{
+ // i nomi lunghi si stringono da soli; poi la pagina dice da se' se qualcosa manca o esce dal foglio
+ document.querySelectorAll('.stringi').forEach(e=>{const w=+e.dataset.w,b=e.getBoundingClientRect().width;if(b>w)e.style.fontSize=Math.floor(parseFloat(getComputedStyle(e).fontSize)*w/b)+"px"});
+ const guai=[];document.querySelectorAll('.stringi,.gig b,.ev,.num b').forEach(e=>{const t=e.textContent;if(!t.trim()&&!e.dataset.vuoto||/undefined|null|NaN/.test(t))guai.push('testo: «'+t+'»');const m=document.createRange();m.selectNodeContents(e);const b=m.getBoundingClientRect();if(b.width&&(b.left<8||b.right>1072))guai.push('esce dal foglio: '+t)});
+ Promise.all([...document.images].map(i=>i.decode().catch(()=>guai.push('immagine: '+i.getAttribute('src'))))).then(()=>console.log('CONTROLLO '+g+' '+(ALT>1350?'storia':'post')+' '+(guai.length?'ROSSO '+guai.join(' | '):'ok')));});
+</script></body></html>

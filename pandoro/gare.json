@@ -1,0 +1,7 @@
+{
+ "1": {"pista": "LAS VEGAS", "track_id": 31, "data": "2026-12-21", "ufficiale": true, "verdetti": true,
+       "conto": "cantieri/_lavoro/GARA1_CORREZIONI_21-12/conto_giusto_gara1.json",
+       "foto": {"pole": {"img": "nikita", "x0": -332, "y0": 85, "k": 0.87}, "vincitore": {"img": "raffa", "x0": -570, "y0": 140, "k": 0.87}}},
+ "2": {"pista": "MADRID", "track_id": [39, 42], "data": "2026-12-28"},
+ "3": {"pista": null, "track_id": null, "data": "2027-01-04"}
+}

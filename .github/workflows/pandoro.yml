@@ -1,0 +1,69 @@
+# =============================================================================
+# PANDORO GATE — dal risultato del torneo alle grafiche nel pannello · 24/12/2026
+# La fonte e' sul PC di Fede: RJDHN\pipeline post gara\social\repo\.github\workflows\pandoro.yml
+# (la cartella pandoro/ la riempie porta_nel_deposito.py). Non si modifica qui.
+#
+# Come rendi.yml: nessun orario. Lo sveglia il database (repository_dispatch «pandoro», migrazione 101) quando esce il
+# provvisorio, quando il conto cambia dopo un reclamo e quando la gara diventa ufficiale. Il messaggio porta gia' tutti i dati.
+# Quando cambia un disegno (push) fa solo una prova coi dati di gara 1 e la lascia nel ramo `pandoro-prova`.
+# =============================================================================
+name: Pandoro Gate
+on:
+  repository_dispatch:
+    types: [pandoro]
+  push:
+    branches: [main]
+    paths: ["pandoro/**", ".github/workflows/pandoro.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: pandoro-${{ github.event.client_payload.gara || 'prova' }}
+  cancel-in-progress: true
+jobs:
+  grafiche:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      TMPDIR: ${{ github.workspace }}/../pg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Prepara
+        run: |
+          mkdir -p "$TMPDIR"
+          python3 -m pip install -q pillow || python3 -m pip install -q --break-system-packages pillow
+          git config --global url."https://x-access-token:${{ github.token }}@github.com/".insteadOf "https://github.com/"
+          google-chrome --version
+      - name: Disegna e metti nel pannello
+        if: github.event_name == 'repository_dispatch'
+        working-directory: pandoro
+        run: python3 -X utf8 su_github.py
+      - name: Avviso «grafiche pronte» su Discord
+        if: always() && github.event_name == 'repository_dispatch' && !github.event.client_payload.prova
+        env:
+          HOOK: ${{ secrets.DISCORD_WEBHOOK_SOCIAL }}
+        run: |
+          D=$(ls -d "$TMPDIR"/dhn_pandoro_*/resa 2>/dev/null | tail -1)
+          [ -n "$HOOK" ] && [ -n "$D" ] && [ -f "$TMPDIR/mandate" ] || { echo "niente da annunciare"; exit 0; }
+          node "pipeline post gara/social/avviso_pronte.mjs" --da "$D" > /tmp/pronte.json
+          curl -sS -f -H "Content-Type: application/json" -d @/tmp/pronte.json "$HOOK" || echo "::warning::Discord ha rifiutato l'avviso"
+      - name: Avviso su Discord se qualcosa manca
+        if: failure() && github.event_name == 'repository_dispatch'
+        env:
+          HOOK: ${{ secrets.DISCORD_WEBHOOK_SOCIAL }}
+          GARA: ${{ github.event.client_payload.gara }}
+        run: |
+          [ -n "$HOOK" ] || { echo "manca il webhook: resta la mail di GitHub"; exit 0; }
+          node -e 'const [g,l]=process.argv.slice(1);console.log(JSON.stringify({content:`⚠️ **Grafiche del Pandoro Gate, gara ${g}: non sono uscite tutte.**\nIl motivo: ${l}`,allowed_mentions:{parse:[]}}))' \
+               "$GARA" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > /tmp/avviso.json
+          curl -sS -f -H "Content-Type: application/json" -d @/tmp/avviso.json "$HOOK"
+      - name: Prova coi dati di gara 1 (solo quando cambia un disegno)
+        if: github.event_name == 'push'
+        working-directory: pandoro
+        run: |
+          python3 -X utf8 su_github.py --messaggio prova_g1.json --prova
+          mkdir -p "$TMPDIR/p" && cp uscita_g1/TAVOLA_*.jpg "$TMPDIR/p/" && cp "$(ls -d "$TMPDIR"/dhn_pandoro_*/resa | tail -1)/gare/990101/manifesto.json" "$TMPDIR/p/"
+          cd "$TMPDIR/p" && git init -q && git add -A && git -c user.name=dhn-social -c user.email=dhn-social@users.noreply.github.com commit -q -m "Prova del Pandoro"
+          git push -q --force "https://github.com/$GITHUB_REPOSITORY.git" HEAD:refs/heads/pandoro-prova

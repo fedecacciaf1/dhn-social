@@ -1,0 +1,3 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#000}iframe{position:absolute;border:0}</style><body><script>
+// piu' grafiche in una resa sola: ogni colonna il post sopra e la storia sotto (la taglia fai_grafiche.py)
+const q=new URLSearchParams(location.search);q.get('l').split(',').forEach((g,i)=>[['post',1350,0],['storia',1920,1350]].forEach(([f,h,y])=>{const e=document.createElement('iframe');e.src=`grafiche.html?d=${q.get('d')}&g=${g}&f=${f}`;e.style.cssText=`left:${i*1080}px;top:${y}px;width:1080px;height:${h}px`;document.body.append(e)}))</script>
