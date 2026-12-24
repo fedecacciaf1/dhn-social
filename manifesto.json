@@ -1,0 +1,400 @@
+{
+ "schema": 1,
+ "generato": "2026-12-24T18:14:58.571Z",
+ "modo": "gara",
+ "sessione_tipo": "gara",
+ "gara_id": 990101,
+ "qualifica_id": null,
+ "sprint_id": null,
+ "stagione_id": 10,
+ "categoria_id": null,
+ "categoria": "PANDORO GATE",
+ "gp_nome": "Las Vegas",
+ "gp_cc": null,
+ "round": 1,
+ "data_gara": "2026-12-21T22:00:00+00:00",
+ "stato": "ufficiale",
+ "impronta_dati": "e05436aad594a6f5",
+ "base_url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/",
+ "supabase": {
+  "byte": 0,
+  "richieste": 0
+ },
+ "voci": [
+  {
+   "codice": "PG01",
+   "titolo": "POLE",
+   "file": "01-pole.jpg",
+   "miniatura": "min/01-pole.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/01-pole.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/990101/min/01-pole.jpg",
+   "sessione": null,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 330563,
+   "miniatura_misure": "360x450",
+   "didascalia": "Nikitamazespin24 in pole a Las Vegas con 1:31.099.\nPandoro Gate, gara 1.\n\n#PandoroGate #F125 #simracing",
+   "didascalia_origine": "generata dai dati",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/01-pole.jpg",
+    "miniatura": "storie/min/01-pole.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 454463,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/storie/01-pole.jpg"
+   }
+  },
+  {
+   "codice": "PG02",
+   "titolo": "VINCITORE",
+   "file": "02-vincitore.jpg",
+   "miniatura": "min/02-vincitore.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/02-vincitore.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/990101/min/02-vincitore.jpg",
+   "sessione": null,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 331255,
+   "miniatura_misure": "360x450",
+   "didascalia": "AMS_Raffa vince a Las Vegas.\nPandoro Gate, gara 1.\n\n#PandoroGate #F125 #simracing",
+   "didascalia_origine": "generata dai dati",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/02-vincitore.jpg",
+    "miniatura": "storie/min/02-vincitore.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 456566,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/storie/02-vincitore.jpg"
+   }
+  },
+  {
+   "codice": "PG03",
+   "titolo": "ORDINE D’ARRIVO",
+   "file": "03-arrivo.jpg",
+   "miniatura": "min/03-arrivo.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/03-arrivo.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/990101/min/03-arrivo.jpg",
+   "sessione": null,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 348631,
+   "miniatura_misure": "360x450",
+   "didascalia": "AMS_Raffa vince a Las Vegas davanti a GabriXD07 e PIETROCARD_VDA. Ordine d’arrivo dopo le decisioni della direzione gara.\nPandoro Gate, gara 1.\n\n#PandoroGate #F125 #simracing",
+   "didascalia_origine": "generata dai dati",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/03-arrivo.jpg",
+    "miniatura": "storie/min/03-arrivo.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 496181,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/storie/03-arrivo.jpg"
+   }
+  },
+  {
+   "codice": "PG04",
+   "titolo": "CLASSIFICA LEGHE",
+   "file": "04-leghe.jpg",
+   "miniatura": "min/04-leghe.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/04-leghe.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/990101/min/04-leghe.jpg",
+   "sessione": null,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 335170,
+   "miniatura_misure": "360x450",
+   "didascalia": "VDA in testa al Pandoro Gate con 47 punti. Poi DHN 46, CFS 43, PRL 32, LN −6.\nPandoro Gate, gara 1.\n\n#PandoroGate #F125 #simracing",
+   "didascalia_origine": "generata dai dati",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/04-leghe.jpg",
+    "miniatura": "storie/min/04-leghe.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 480697,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/storie/04-leghe.jpg"
+   }
+  },
+  {
+   "codice": "PG05",
+   "titolo": "CARTE GIOCATE",
+   "file": "05-carte.jpg",
+   "miniatura": "min/05-carte.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/05-carte.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/990101/min/05-carte.jpg",
+   "sessione": null,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 441790,
+   "miniatura_misure": "360x450",
+   "didascalia": "Le carte giocate a Las Vegas: CFS con «Cenone al completo» +10, PRL con «Gli ultimi saranno i primi» +6, DHN con «Testa a testa» +4, VDA con «Fate largo» 0, LN con «Lista dei buoni» −2.\nPandoro Gate, gara 1.\n\n#PandoroGate #F125 #simracing",
+   "didascalia_origine": "generata dai dati",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/05-carte.jpg",
+    "miniatura": "storie/min/05-carte.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 585672,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/storie/05-carte.jpg"
+   }
+  },
+  {
+   "codice": "PG06",
+   "titolo": "CFS · CENONE AL COMPLETO",
+   "file": "06-cfs.jpg",
+   "miniatura": "min/06-cfs.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/06-cfs.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/990101/min/06-cfs.jpg",
+   "sessione": null,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 444554,
+   "miniatura_misure": "360x450",
+   "didascalia": "CFS ha giocato «Cenone al completo». 3 su 4 nei primi 10: +10 punti.\nPandoro Gate, gara 1.\n\n#PandoroGate #F125 #simracing",
+   "didascalia_origine": "generata dai dati",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/06-cfs.jpg",
+    "miniatura": "storie/min/06-cfs.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 587134,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/storie/06-cfs.jpg"
+   }
+  },
+  {
+   "codice": "PG07",
+   "titolo": "CFS · SFIDA DI PRL",
+   "file": "07-cfs-2.jpg",
+   "miniatura": "min/07-cfs-2.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/07-cfs-2.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/990101/min/07-cfs-2.jpg",
+   "sessione": null,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 434891,
+   "miniatura_misure": "360x450",
+   "didascalia": "PRL ha sfidato CFS con «Gli ultimi saranno i primi». In gara l’ultimo di CFS è 14°, l’ultimo di PRL 13°: −6 punti.\nPandoro Gate, gara 1.\n\n#PandoroGate #F125 #simracing",
+   "didascalia_origine": "generata dai dati",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/07-cfs-2.jpg",
+    "miniatura": "storie/min/07-cfs-2.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 572218,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/storie/07-cfs-2.jpg"
+   }
+  },
+  {
+   "codice": "PG08",
+   "titolo": "DHN · TESTA A TESTA",
+   "file": "08-dhn.jpg",
+   "miniatura": "min/08-dhn.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/08-dhn.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/990101/min/08-dhn.jpg",
+   "sessione": null,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 455480,
+   "miniatura_misure": "360x450",
+   "didascalia": "DHN ha giocato «Testa a testa». In qualifica il migliore di DHN è 1°, il migliore di LN 16°: +4 punti.\nPandoro Gate, gara 1.\n\n#PandoroGate #F125 #simracing",
+   "didascalia_origine": "generata dai dati",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/08-dhn.jpg",
+    "miniatura": "storie/min/08-dhn.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 593919,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/storie/08-dhn.jpg"
+   }
+  },
+  {
+   "codice": "PG09",
+   "titolo": "VDA · FATE LARGO",
+   "file": "09-vda.jpg",
+   "miniatura": "min/09-vda.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/09-vda.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/990101/min/09-vda.jpg",
+   "sessione": null,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 390732,
+   "miniatura_misure": "360x450",
+   "didascalia": "VDA ha giocato «Fate largo». Pari nei sorpassi: 0 punti.\nPandoro Gate, gara 1.\n\n#PandoroGate #F125 #simracing",
+   "didascalia_origine": "generata dai dati",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/09-vda.jpg",
+    "miniatura": "storie/min/09-vda.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 533149,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/storie/09-vda.jpg"
+   }
+  },
+  {
+   "codice": "PG10",
+   "titolo": "PRL · GLI ULTIMI SARANNO I PRIMI",
+   "file": "10-prl.jpg",
+   "miniatura": "min/10-prl.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/10-prl.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/990101/min/10-prl.jpg",
+   "sessione": null,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 438368,
+   "miniatura_misure": "360x450",
+   "didascalia": "PRL ha giocato «Gli ultimi saranno i primi». In gara l’ultimo di PRL è 13°, l’ultimo di CFS 14°: +6 punti.\nPandoro Gate, gara 1.\n\n#PandoroGate #F125 #simracing",
+   "didascalia_origine": "generata dai dati",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/10-prl.jpg",
+    "miniatura": "storie/min/10-prl.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 576047,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/storie/10-prl.jpg"
+   }
+  },
+  {
+   "codice": "PG11",
+   "titolo": "LN · LISTA DEI BUONI",
+   "file": "11-ln.jpg",
+   "miniatura": "min/11-ln.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/11-ln.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/990101/min/11-ln.jpg",
+   "sessione": null,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 370610,
+   "miniatura_misure": "360x450",
+   "didascalia": "LN ha giocato «Lista dei buoni». 6 secondi di penalità: −2 punti.\nPandoro Gate, gara 1.\n\n#PandoroGate #F125 #simracing",
+   "didascalia_origine": "generata dai dati",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/11-ln.jpg",
+    "miniatura": "storie/min/11-ln.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 509602,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/storie/11-ln.jpg"
+   }
+  },
+  {
+   "codice": "PG12",
+   "titolo": "LN · SFIDA DI DHN",
+   "file": "12-ln-2.jpg",
+   "miniatura": "min/12-ln-2.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/12-ln-2.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/990101/min/12-ln-2.jpg",
+   "sessione": null,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 443476,
+   "miniatura_misure": "360x450",
+   "didascalia": "DHN ha sfidato LN con «Testa a testa». In qualifica il migliore di LN è 16°, il migliore di DHN 1°: −4 punti.\nPandoro Gate, gara 1.\n\n#PandoroGate #F125 #simracing",
+   "didascalia_origine": "generata dai dati",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": {
+    "file": "storie/12-ln-2.jpg",
+    "miniatura": "storie/min/12-ln-2.jpg",
+    "larghezza": 1080,
+    "altezza": 1920,
+    "byte": 582791,
+    "url": "https://fedecacciaf1.github.io/dhn-social/gare/990101/storie/12-ln-2.jpg"
+   }
+  }
+ ],
+ "saltate": [],
+ "storie": 12,
+ "storie_errore": null
+}
