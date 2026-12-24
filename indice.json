@@ -1,7 +1,26 @@
 {
  "schema": 1,
- "aggiornato": "2026-12-08T17:33:28.258Z",
+ "aggiornato": "2026-12-24T13:06:16.322Z",
  "gare": [
+  {
+   "modo": "gara",
+   "gara_id": 990101,
+   "qualifica_id": null,
+   "sprint_id": null,
+   "stagione_id": 10,
+   "categoria": "PANDORO GATE",
+   "gp_nome": "Las Vegas",
+   "gp_cc": null,
+   "round": 1,
+   "data_gara": "2026-12-21T22:00:00+00:00",
+   "stato": "ufficiale",
+   "generato": "2026-12-24T13:06:13.174Z",
+   "impronta_dati": "e05436aad594a6f5",
+   "immagini": 12,
+   "scartate": 0,
+   "supabase_byte": 0,
+   "cartella": "gare/990101/"
+  },
   {
    "modo": "caricate",
    "gara_id": 990000,
