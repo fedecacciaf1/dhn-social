@@ -22,6 +22,34 @@
  },
  "voci": [
   {
+   "codice": "FT10",
+   "titolo": "locandina pandoro gate round 1",
+   "file": "f202612250311597067c6.jpg",
+   "miniatura": "min/f202612250311597067c6.jpg",
+   "url": "https://fedecacciaf1.github.io/dhn-social/gare/990000/f202612250311597067c6.jpg",
+   "url_miniatura": "https://fedecacciaf1.github.io/dhn-social/gare/990000/min/f202612250311597067c6.jpg",
+   "sessione": null,
+   "larghezza": 1080,
+   "altezza": 1350,
+   "byte": 439611,
+   "miniatura_misure": "360x450",
+   "didascalia": "🎄🏎️ PANDORO GATE: IL DESTINO È SULLA PISTA 🎰✨\n\nLe luci della Strip si accendono, ma stavolta il passo gara potrebbe non bastare. DHN Multiverse presenta il torneo multileghe più imprevedibile delle feste: il PANDORO GATE!\n\nCinque community pronte a sfidarsi ruota a ruota tra i muretti di Las Vegas per il Round 1, con una variabile capace di ribaltare ogni strategia all'ultimo secondo: le carte in gioco. Tra Party Mode, Universo Specchio e Testa a Testa, il talento al volante sarà solo metà della sfida… al resto penserà il caos. 🃏🔥\n\n🏁 LE LEGHE IN GRIGLIA:\n• DHN Multiverse\n• PRL – Project Race League (@tag)\n• VDA Esports (@tag)\n• CFS Racing (@tag)\n• Lobby Notturne (@tag)\n\n📅 Data: [inserisci data]\n⏰ Start: [inserisci orario]\n📺 Diretta Live: [inserisci canale]\n\nUn torneo senza precedenti sta per scattare: chi riuscirà a domare la notte del Nevada e chi finirà vittima del Pandoro Gate? Dicci nei commenti per quale lega fai il tifo! 👇🏆\n\n.\n.\n.\n#PandoroGate #DHNMultiverse #SimRacingItalia #TorneoMultileghe #LasVegasGP #F1SimRacing #EsportsItalia #ProjectRaceLeague #VDAEsports #CFSRacing #LobbyNotturne #F1Italia #SimRacing",
+   "didascalia_origine": "scritta a mano",
+   "instagram": {
+    "ok": true,
+    "problemi": []
+   },
+   "facebook": {
+    "ok": true,
+    "problemi": []
+   },
+   "storia": null,
+   "sorgente": "caricata",
+   "chiave": "af60e9c3-8173-41e8-b645-59da128ab602",
+   "caricata_da": "marcellotoro96@gmail.com",
+   "caricata_il": "2026-12-25T03:11:59.371Z"
+  },
+  {
    "codice": "FT09",
    "titolo": "1000180920",
    "file": "f20261114130535234538.jpg",
@@ -277,5 +305,5 @@
  "saltate": [],
  "storie": 0,
  "storie_errore": null,
- "aggiornato": "2026-11-14T13:05:35.799Z"
+ "aggiornato": "2026-12-25T03:11:59.371Z"
 }
